@@ -175,16 +175,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <nav aria-label="Platform sections" class="hidden md:flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
-          <a href="../student-portal/StudentPortal.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+          <a href="stitch_ai_powered_e_learning_platform/student_registration_class_9_12_portal/code.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Class 9–12 Portal</span>
           </a>
-          <a href="../live-lecture-classroom/LiveLectureClassroom.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <a href="stitch_ai_powered_e_learning_platform/live_lecture_screen_share/code.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Live Classroom</span>
           </a>
-          <a href="../objective-test-ai-result/ObjectiveTestAIResult.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <a href="stitch_ai_powered_e_learning_platform/objective_test_ai_result/code.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
             <span data-design-text-token="label-lg">Objective Tests</span>
           </a>
-          <a href="../owner-control-hub/OwnerControlHub.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change inline-flex items-center gap-gutter-xs">
+          <a href="stitch_ai_powered_e_learning_platform/owner_control_growth_hub_pin/code.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change inline-flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
             <span data-design-text-token="label-lg">Owner Hub</span>
           </a>
@@ -354,7 +354,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
             <footer class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
               <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-success tabular-nums">Free</span>
-              <a href="../objective-test-ai-result/ObjectiveTestAIResult.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+              <a href="stitch_ai_powered_e_learning_platform/objective_test_ai_result/code.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
                 <span data-design-text-token="label-lg">Start Sample Test</span>
               </a>
             </footer>
@@ -533,7 +533,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const classData = {
+              // Language toggle for the existing header control.
+        let interfaceLanguage = 'en';
+        document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+          interfaceLanguage = interfaceLanguage === 'en' ? 'hi' : 'en';
+          document.getElementById('lang-toggle-label').textContent = interfaceLanguage === 'hi' ? 'हिं / EN' : 'EN / हिं';
+          document.getElementById('reg-btn-text').textContent = interfaceLanguage === 'hi' ? 'छात्र पंजीकरण' : 'Student Registration';
+        });
+const classData = {
         '9': { heading: 'Class 9 — Foundation Track', sub: 'Science, Mathematics & Social Studies', live: 'Linear Equations & Coordinate Geometry', time: 'Starts at 4:00 PM • 52 registered', fee: '₹1,800 / term' },
         '10': { heading: 'Class 10 — Board Exam Track', sub: 'Physics, Chemistry, Biology & Maths', live: 'Trigonometry Identities Live Workshop', time: 'Starts at 5:30 PM • 96 registered', fee: '₹2,200 / term' },
         '11': { heading: 'Class 11 — Senior Secondary Track', sub: 'Mechanics, Thermodynamics & Calculus', live: 'Rotational Motion & Torque Problems', time: 'Starts at 6:30 PM • 68 registered', fee: '₹2,800 / term' },
