@@ -199,6 +199,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
             <span data-design-text-token="label-sm">PIN Verified</span>
           </span>
+          <button id="open-change-pin-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
+            <span data-design-text-token="label-lg">Change PIN</span>
+          </button>
           <button id="toggle-pin-lock-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
             <span data-design-text-token="label-lg">Lock Hub</span>
@@ -220,11 +224,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </p>
         </div>
         <form id="pin-unlock-form" class="flex flex-col gap-gutter-md">
-          <input id="pin-input" type="password" maxlength="4" inputmode="numeric" value="4829" aria-label="4-digit Owner PIN" class="w-full text-center tracking-widest font-mono text-mono-lg rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Demo PIN pre-filled: 4829</span>
+          <input id="pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" aria-label="4-digit Owner PIN" class="w-full text-center tracking-widest font-mono text-mono-lg rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <p id="pin-gate-error" hidden class="font-label text-label-sm text-light-error">Incorrect PIN. Please enter your 4-digit Owner PIN.</p>
           <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_open</span>
             <span data-design-text-token="label-lg">Unlock Owner Hub</span>
+          </button>
+          <button id="forgot-owner-pin-btn" type="button" class="font-label text-label-md text-light-primary hover:underline pt-gutter-xs">
+            Forgot PIN? Reset via Mobile / Email
           </button>
         </form>
       </div>
@@ -631,28 +638,195 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
     </main>
+
+    <!-- Change Owner PIN Modal -->
+    <div id="change-pin-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/60">
+      <div role="dialog" aria-modal="true" aria-labelledby="change-pin-modal-title" class="bg-light-surface-container-lowest border border-light-outline-variant rounded max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">key</span>
+            </div>
+            <h2 id="change-pin-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Change / Reset Owner PIN</h2>
+          </div>
+          <button id="close-change-pin-btn" type="button" aria-label="Close Change PIN dialog" class="p-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+          <button id="owner-mode-pin" type="button" class="px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Current PIN</button>
+          <button id="owner-mode-otp" type="button" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm">Mobile / Email OTP</button>
+        </div>
+
+        <form id="change-pin-form" class="flex flex-col gap-gutter-md">
+          <div id="owner-curr-pin-wrap">
+            <label for="current-pin-input" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">Current 4-Digit PIN</label>
+            <input id="current-pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-center tracking-widest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+
+          <div id="owner-otp-wrap" hidden class="flex flex-col gap-gutter-sm">
+            <div>
+              <label for="owner-recovery-contact" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">Registered Mobile Number or Email</label>
+              <div class="flex gap-gutter-xs">
+                <input id="owner-recovery-contact" type="text" placeholder="+91 98765 43210 or owner@edu.in" class="flex-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <button id="send-owner-otp-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container border border-light-outline-variant font-label text-label-md text-light-primary hover:bg-light-surface-container-high shrink-0">Send OTP</button>
+              </div>
+            </div>
+            <p id="owner-otp-sent-note" hidden class="font-label text-label-sm text-success">OTP sent to your mobile/email (Demo OTP: 123456).</p>
+            <div>
+              <label for="owner-otp-input" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">Enter 6-Digit OTP</label>
+              <input id="owner-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="123456" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-center tracking-widest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div>
+            <label for="new-pin-input" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">New 4-Digit PIN</label>
+            <input id="new-pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" required class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-center tracking-widest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <div>
+            <label for="confirm-pin-input" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">Confirm New PIN</label>
+            <input id="confirm-pin-input" type="password" maxlength="4" inputmode="numeric" placeholder="••••" required class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-center tracking-widest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <p id="pin-change-error" hidden class="font-label text-label-sm text-light-error"></p>
+          <p id="pin-change-success" hidden class="font-label text-label-sm text-success">Owner PIN updated successfully!</p>
+          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+            <button id="cancel-change-pin-btn" type="button" class="px-gutter-md py-gutter-sm min-h-10 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+              Cancel
+            </button>
+            <button type="submit" class="px-gutter-lg py-gutter-sm min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+              Save New PIN
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <script>
     (function () {
+      const PIN_KEY = 'meridian_owner_pin';
+      let ownerPin = localStorage.getItem(PIN_KEY) || '4829';
+
       const gate = document.getElementById('pin-gate-overlay');
       const main = document.getElementById('owner-dashboard-main');
       const lockBtn = document.getElementById('toggle-pin-lock-btn');
       const pill = document.getElementById('pin-status-pill');
+      const pinInput = document.getElementById('pin-input');
+      const pinGateError = document.getElementById('pin-gate-error');
 
       lockBtn.addEventListener('click', () => {
         main.hidden = true;
         gate.hidden = false;
+        pinInput.value = '';
+        pinGateError.hidden = true;
         pill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm';
         pill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span><span>PIN Locked</span>';
       });
 
       document.getElementById('pin-unlock-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        gate.hidden = true;
-        main.hidden = false;
-        pill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
-        pill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span><span>PIN Verified</span>';
+        if (pinInput.value.trim() === ownerPin) {
+          pinGateError.hidden = true;
+          gate.hidden = true;
+          main.hidden = false;
+          pill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          pill.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span><span>PIN Verified</span>';
+        } else {
+          pinGateError.hidden = false;
+        }
+      });
+
+      const changePinModal = document.getElementById('change-pin-modal');
+      const changePinForm = document.getElementById('change-pin-form');
+      const pinChangeErr = document.getElementById('pin-change-error');
+      const pinChangeOk = document.getElementById('pin-change-success');
+      const ownerModePin = document.getElementById('owner-mode-pin');
+      const ownerModeOtp = document.getElementById('owner-mode-otp');
+      const ownerCurrWrap = document.getElementById('owner-curr-pin-wrap');
+      const ownerOtpWrap = document.getElementById('owner-otp-wrap');
+      const ownerOtpNote = document.getElementById('owner-otp-sent-note');
+      let ownerVerifyMode = 'pin';
+
+      function setOwnerVerifyMode(mode) {
+        ownerVerifyMode = mode;
+        ownerCurrWrap.hidden = (mode !== 'pin');
+        ownerOtpWrap.hidden = (mode !== 'otp');
+        ownerModePin.className = mode === 'pin'
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+          : 'px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm';
+        ownerModeOtp.className = mode === 'otp'
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm'
+          : 'px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-sm';
+      }
+
+      ownerModePin.addEventListener('click', () => setOwnerVerifyMode('pin'));
+      ownerModeOtp.addEventListener('click', () => setOwnerVerifyMode('otp'));
+
+      document.getElementById('open-change-pin-btn').addEventListener('click', () => {
+        changePinForm.reset();
+        pinChangeErr.hidden = true;
+        pinChangeOk.hidden = true;
+        ownerOtpNote.hidden = true;
+        setOwnerVerifyMode('pin');
+        changePinModal.hidden = false;
+      });
+      document.getElementById('forgot-owner-pin-btn').addEventListener('click', () => {
+        changePinForm.reset();
+        pinChangeErr.hidden = true;
+        pinChangeOk.hidden = true;
+        ownerOtpNote.hidden = true;
+        setOwnerVerifyMode('otp');
+        changePinModal.hidden = false;
+      });
+      document.getElementById('send-owner-otp-btn').addEventListener('click', () => {
+        const contact = document.getElementById('owner-recovery-contact').value.trim();
+        if (!contact) {
+          pinChangeErr.textContent = 'Enter your registered mobile number or email first.';
+          pinChangeErr.hidden = false;
+          return;
+        }
+        pinChangeErr.hidden = true;
+        ownerOtpNote.hidden = false;
+      });
+
+      const closeChangePin = () => { changePinModal.hidden = true; };
+      document.getElementById('close-change-pin-btn').addEventListener('click', closeChangePin);
+      document.getElementById('cancel-change-pin-btn').addEventListener('click', closeChangePin);
+
+      changePinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const curr = document.getElementById('current-pin-input').value.trim();
+        const otp = document.getElementById('owner-otp-input').value.trim();
+        const contact = document.getElementById('owner-recovery-contact').value.trim();
+        const next = document.getElementById('new-pin-input').value.trim();
+        const conf = document.getElementById('confirm-pin-input').value.trim();
+        pinChangeErr.hidden = true;
+        pinChangeOk.hidden = true;
+
+        if (ownerVerifyMode === 'pin' && curr !== ownerPin) {
+          pinChangeErr.textContent = 'Current PIN does not match.';
+          pinChangeErr.hidden = false;
+          return;
+        }
+        if (ownerVerifyMode === 'otp' && (!contact || otp !== '123456')) {
+          pinChangeErr.textContent = 'Enter mobile/email and valid OTP (Demo: 123456).';
+          pinChangeErr.hidden = false;
+          return;
+        }
+        if (!/^\d{4}$/.test(next)) {
+          pinChangeErr.textContent = 'New PIN must be exactly 4 digits.';
+          pinChangeErr.hidden = false;
+          return;
+        }
+        if (next !== conf) {
+          pinChangeErr.textContent = 'New PIN and Confirm PIN do not match.';
+          pinChangeErr.hidden = false;
+          return;
+        }
+        ownerPin = next;
+        localStorage.setItem(PIN_KEY, ownerPin);
+        pinChangeOk.hidden = false;
       });
 
       document.getElementById('save-fees-btn').addEventListener('click', () => {

@@ -217,6 +217,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
           <span id="reg-cta" data-design-text-token="label-lg">Register Student Now</span>
         </button>
+        <button id="mobile-student-pin-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-9 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>
+          <span id="mobile-student-pin-label">Change / Reset Student PIN (Mobile / Email)</span>
+        </button>
+        <form id="mobile-student-pin-form" hidden class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div>
+            <label for="mobile-student-contact" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Student Mobile Number or Email</label>
+            <div class="flex gap-gutter-xs">
+              <input id="mobile-student-contact" type="text" placeholder="+91 98765 43210 or student@edu.in" class="flex-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md">
+              <button id="mobile-send-student-otp-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-primary shrink-0">Send OTP</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="mobile-student-otp" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">OTP (Demo: 123456)</label>
+              <input id="mobile-student-otp" type="text" maxlength="6" inputmode="numeric" placeholder="123456" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
+            </div>
+            <div>
+              <label for="mobile-student-new-pin" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">New 4-Digit PIN</label>
+              <input id="mobile-student-new-pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
+            </div>
+          </div>
+          <p id="mobile-student-pin-msg" hidden class="font-label text-label-sm text-success"></p>
+          <button type="submit" class="w-full min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
+            Verify &amp; Save Student PIN
+          </button>
+        </form>
       </section>
 
       <!-- Paid Content & Payment Gateway -->
@@ -338,6 +365,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('ask-heading').textContent = lang === 'en' ? 'Ask Any Question' : 'कोई भी प्रश्न पूछें';
         document.getElementById('ask-cta').textContent = lang === 'en' ? 'Submit Question' : 'प्रश्न भेजें';
         document.getElementById('lang-label').textContent = c.langLabel;
+      });
+
+      const mobileStudentPinForm = document.getElementById('mobile-student-pin-form');
+      const mobileStudentPinMsg = document.getElementById('mobile-student-pin-msg');
+
+      document.getElementById('mobile-student-pin-btn').addEventListener('click', () => {
+        mobileStudentPinForm.hidden = !mobileStudentPinForm.hidden;
+        mobileStudentPinMsg.hidden = true;
+      });
+
+      document.getElementById('mobile-send-student-otp-btn').addEventListener('click', () => {
+        const contact = document.getElementById('mobile-student-contact').value.trim();
+        if (!contact) {
+          mobileStudentPinMsg.className = 'font-label text-label-sm text-light-error';
+          mobileStudentPinMsg.textContent = lang === 'en' ? 'Enter mobile number or email first.' : 'पहले मोबाइल नंबर या ईमेल डालें।';
+          mobileStudentPinMsg.hidden = false;
+          return;
+        }
+        mobileStudentPinMsg.className = 'font-label text-label-sm text-success';
+        mobileStudentPinMsg.textContent = lang === 'en' ? 'OTP sent! (Demo OTP: 123456)' : 'OTP भेज दिया गया! (डेमो OTP: 123456)';
+        mobileStudentPinMsg.hidden = false;
+      });
+
+      mobileStudentPinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const contact = document.getElementById('mobile-student-contact').value.trim();
+        const otp = document.getElementById('mobile-student-otp').value.trim();
+        const nextPin = document.getElementById('mobile-student-new-pin').value.trim();
+        if (!contact || otp !== '123456') {
+          mobileStudentPinMsg.className = 'font-label text-label-sm text-light-error';
+          mobileStudentPinMsg.textContent = lang === 'en' ? 'Enter mobile/email and OTP (123456).' : 'मोबाइल/ईमेल और सही OTP (123456) डालें।';
+          mobileStudentPinMsg.hidden = false;
+          return;
+        }
+        if (!/^\d{4}$/.test(nextPin)) {
+          mobileStudentPinMsg.className = 'font-label text-label-sm text-light-error';
+          mobileStudentPinMsg.textContent = lang === 'en' ? 'Enter a 4-digit Student PIN.' : '4 अंकों का नया स्टूडेंट PIN डालें।';
+          mobileStudentPinMsg.hidden = false;
+          return;
+        }
+        localStorage.setItem('meridian_student_pin', nextPin);
+        mobileStudentPinMsg.className = 'font-label text-label-sm text-success';
+        mobileStudentPinMsg.textContent = lang === 'en' ? 'Student PIN saved!' : 'स्टूडेंट PIN सेव हो गया!';
+        mobileStudentPinMsg.hidden = false;
+        mobileStudentPinForm.reset();
       });
 
       document.getElementById('mobile-ask-form').addEventListener('submit', (e) => {
