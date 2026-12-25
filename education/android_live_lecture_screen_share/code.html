@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android: Live Lecture &amp; Screen Share — Meridian Scholars</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#92D5A8',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#5D1800',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9DC',
+        'light-on-tertiary-container': '#571C26',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EF',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E6E9E3',
+        'light-surface-container-highest': '#E1E3DE',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#EFF2EC',
+        'light-inverse-primary': '#92D5A8',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#832600',
+        'dark-on-secondary-container': '#FFDBD0',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-tertiary-container': '#73323C',
+        'dark-on-tertiary-container': '#FFD9DC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E1E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#363A36',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#191C19',
+        'dark-surface-container': '#1D201D',
+        'dark-surface-container-high': '#272B27',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E1E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E1E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#296A45',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">LIVE</span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Class 12 Physics</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">translate</span>
+          <span id="lang-label" data-design-text-token="label-sm">EN / हिं</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md pb-24 flex flex-col gap-gutter-md">
+
+      <!-- Screen Share Player -->
+      <section class="bg-dark-surface text-dark-on-surface rounded border border-light-outline-variant overflow-hidden flex flex-col">
+        <div class="px-gutter-sm py-gutter-xs bg-dark-surface-container flex items-center justify-between border-b border-dark-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">screen_share</span>
+            Screen Share Active
+          </span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-dark-on-surface-variant">84 watching</span>
+        </div>
+        <div class="p-gutter-md bg-dark-surface-container-low flex items-center justify-center">
+          <svg viewBox="0 0 640 280" class="w-full" aria-label="Convex lens ray diagram on shared whiteboard">
+            <line x1="40" y1="140" x2="600" y2="140" stroke="#8A938A" stroke-width="1.5" stroke-dasharray="6 4"></line>
+            <ellipse cx="320" cy="140" rx="14" ry="95" fill="none" stroke="#92D5A8" stroke-width="3"></ellipse>
+            <line x1="120" y1="140" x2="120" y2="75" stroke="#FFB59D" stroke-width="3"></line>
+            <line x1="120" y1="75" x2="320" y2="75" stroke="#E1E3DE" stroke-width="2"></line>
+            <line x1="320" y1="75" x2="520" y2="205" stroke="#E1E3DE" stroke-width="2"></line>
+            <line x1="120" y1="75" x2="520" y2="205" stroke="#92D5A8" stroke-width="2"></line>
+            <text x="340" y="55" fill="#92D5A8" font-family="Space Mono, monospace" font-size="16">1/f = (μ - 1)(1/R1 - 1/R2)</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Live Doubt Chat -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 id="chat-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Live Doubt Chat</h2>
+        <div class="p-gutter-sm rounded-sm bg-light-surface-container-low font-body text-body-md">
+          <span class="font-semibold text-light-primary block">Rohan (Class 12)</span>
+          <span class="text-light-on-surface-variant">Sir, if μ_medium &gt; μ_lens, does the convex lens diverge?</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <input type="text" placeholder="Ask a live doubt..." class="flex-1 rounded-sm border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md">
+          <button type="button" class="px-gutter-md py-gutter-xs min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">Send</button>
+        </div>
+      </section>
+
+      <!-- Recorded Videos -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">RECORDED LIBRARY</span>
+          <h3 id="rec-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Young&#39;s Double Slit (48 min)</h3>
+        </div>
+        <button type="button" class="px-gutter-md py-gutter-xs min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Watch</button>
+      </section>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Android bottom navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 h-16">
+      <a href="../student-portal-android/StudentPortalAndroid.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span>Portal</span>
+      </a>
+      <a href="../live-lecture-classroom-android/LiveLectureClassroomAndroid.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">present_to_all</span>
+        <span>Live</span>
+      </a>
+      <a href="../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+        <span>Tests</span>
+      </a>
+      <a href="../owner-control-hub-android/OwnerControlHubAndroid.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+        <span>Owner</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      let lang = 'en';
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        lang = lang === 'en' ? 'hi' : 'en';
+        document.getElementById('lang-label').textContent = lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+        document.getElementById('chat-title').textContent = lang === 'en' ? 'Live Doubt Chat' : 'लाइव संदेह चैट';
+        document.getElementById('rec-title').textContent = lang === 'en' ? "Young's Double Slit (48 min)" : 'यंग डबल स्लिट (48 मिनट)';
+      });
+      const exportMap = {
+        '../student-portal-android/StudentPortalAndroid.html': '../android_student_portal_en_hi/code.html',
+        '../live-lecture-classroom-android/LiveLectureClassroomAndroid.html': '../android_live_lecture_screen_share/code.html',
+        '../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html': '../android_objective_test_ai_result/code.html',
+        '../owner-control-hub-android/OwnerControlHubAndroid.html': '../android_owner_hub_pin_en_hi/code.html'
+      };
+      if (/\/code(\.html)?$/i.test(window.location.pathname)) {
+        document.querySelectorAll('a[href^="../"]').forEach(a => {
+          const mapped = exportMap[a.getAttribute('href')];
+          if (mapped) a.setAttribute('href', mapped);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
