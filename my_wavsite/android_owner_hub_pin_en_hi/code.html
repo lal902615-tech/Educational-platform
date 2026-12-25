@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Android: Owner Hub PIN (EN/HI) — Meridian Scholars</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#92D5A8',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#5D1800',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9DC',
+        'light-on-tertiary-container': '#571C26',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EF',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E6E9E3',
+        'light-surface-container-highest': '#E1E3DE',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#EFF2EC',
+        'light-inverse-primary': '#92D5A8',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#832600',
+        'dark-on-secondary-container': '#FFDBD0',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-tertiary-container': '#73323C',
+        'dark-on-tertiary-container': '#FFD9DC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E1E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#363A36',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#191C19',
+        'dark-surface-container': '#1D201D',
+        'dark-surface-container-high': '#272B27',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E1E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E1E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#296A45',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android Top App Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md h-14 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs">
+        <div class="w-8 h-8 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_open</span>
+        </div>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Owner Hub (PIN)</span>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">translate</span>
+          <span id="lang-label" data-design-text-token="label-sm">EN / हिं</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Owner PIN Control Status -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">PIN VERIFIED</span>
+            <h1 id="owner-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Owner Control Panel</h1>
+          </div>
+          <button id="mobile-change-pin-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-9 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>
+            <span id="mobile-change-pin-label">Change PIN</span>
+          </button>
+        </div>
+
+        <form id="mobile-change-pin-form" hidden class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div>
+            <label for="mobile-owner-contact" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Owner Mobile Number or Email</label>
+            <div class="flex gap-gutter-xs">
+              <input id="mobile-owner-contact" type="text" placeholder="+91 98765 43210 or owner@edu.in" class="flex-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md">
+              <button id="mobile-send-owner-otp-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-primary shrink-0">Send OTP</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div>
+              <label for="mobile-owner-otp" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">OTP (or Current PIN)</label>
+              <input id="mobile-owner-otp" type="text" maxlength="6" inputmode="numeric" placeholder="123456" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
+            </div>
+            <div>
+              <label for="mobile-new-pin" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">New 4-Digit PIN</label>
+              <input id="mobile-new-pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
+            </div>
+          </div>
+          <p id="mobile-pin-msg" hidden class="font-label text-label-sm text-success"></p>
+          <button type="submit" class="w-full min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
+            Verify &amp; Save New PIN
+          </button>
+        </form>
+      </section>
+
+      <!-- Visitor Tracker -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="visitor-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Visitor Tracker</h2>
+          <span class="font-mono text-mono-sm text-light-primary tabular-nums">148 Live</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Today&#39;s Visits</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-on-surface tabular-nums">1,942</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Registrations</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">+38</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Collected Contacts (Visited &amp; Registered)</span>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Ananya Verma • Class 12</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant">+91 98765 43210</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Registered</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Rohit (Jaipur) • Class 10</p>
+              <p class="font-mono text-mono-sm text-light-on-surface-variant">+91 98290 11402</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Visited</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 24/7 Auto Social Media Promotion -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="promo-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">24/7 Auto Social Promotion</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Active</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          Instagram Reels, YouTube Shorts &amp; WhatsApp auto-campaigns running 24×7.
+        </p>
+        <button type="button" class="w-full min-h-10 rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-md">
+          Push Campaign Now
+        </button>
+      </section>
+
+      <!-- Fee Control & Uploads -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
+        <h2 id="fee-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Fee Control &amp; Uploads</h2>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Class 9–10 Fee</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">₹1,800 – ₹2,200</span>
+        </div>
+        <div class="flex items-center justify-between py-gutter-xs border-b border-light-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md">Class 11–12 Fee</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">₹2,800 – ₹3,200</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Upload Test Paper</button>
+          <button type="button" class="min-h-10 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-sm">Upload Video</button>
+        </div>
+      </section>
+
+      <!-- Student Test & Assignment Analysis (AI Checked + Owner Confirmation) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <h2 id="analysis-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Test Analysis &amp; AI Approval</h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Restricted</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">Attempted</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">84 Students</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low">
+            <span class="font-label text-label-sm text-light-on-surface-variant block">AI Auto-Check</span>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">100% Graded</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Ananya • Unit 3 Optics</p>
+              <p class="font-mono text-mono-sm text-success tabular-nums">AI: 36/40 • Restricted</p>
+            </div>
+            <button type="button" class="mobile-announce-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Announce</button>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
+            <div>
+              <p class="font-label text-label-md text-light-on-surface">Kabir • Assignment #4</p>
+              <p class="font-mono text-mono-sm text-success tabular-nums">AI: 18/20 • Pending</p>
+            </div>
+            <button type="button" class="mobile-announce-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Announce</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Android Bottom Navigation Bar -->
+    <nav aria-label="Android bottom navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 h-16">
+      <a href="../student-portal-android/StudentPortalAndroid.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span>Portal</span>
+      </a>
+      <a href="../live-lecture-classroom-android/LiveLectureClassroomAndroid.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">present_to_all</span>
+        <span>Live</span>
+      </a>
+      <a href="../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+        <span>Tests</span>
+      </a>
+      <a href="../owner-control-hub-android/OwnerControlHubAndroid.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-light-primary font-label text-label-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_open</span>
+        <span>Owner</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      let lang = 'en';
+      const PIN_KEY = 'meridian_owner_pin';
+      let ownerPin = localStorage.getItem(PIN_KEY) || '4829';
+
+      const mobilePinBtn = document.getElementById('mobile-change-pin-btn');
+      const mobilePinForm = document.getElementById('mobile-change-pin-form');
+      const mobilePinMsg = document.getElementById('mobile-pin-msg');
+
+      mobilePinBtn.addEventListener('click', () => {
+        mobilePinForm.hidden = !mobilePinForm.hidden;
+        mobilePinMsg.hidden = true;
+      });
+
+      document.getElementById('mobile-send-owner-otp-btn').addEventListener('click', () => {
+        const contact = document.getElementById('mobile-owner-contact').value.trim();
+        if (!contact) {
+          mobilePinMsg.className = 'font-label text-label-sm text-light-error';
+          mobilePinMsg.textContent = lang === 'en' ? 'Enter mobile number or email first.' : 'पहले मोबाइल नंबर या ईमेल डालें।';
+          mobilePinMsg.hidden = false;
+          return;
+        }
+        mobilePinMsg.className = 'font-label text-label-sm text-success';
+        mobilePinMsg.textContent = lang === 'en' ? 'OTP sent! (Demo OTP: 123456)' : 'OTP भेज दिया गया! (डेमो OTP: 123456)';
+        mobilePinMsg.hidden = false;
+      });
+
+      mobilePinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const contact = document.getElementById('mobile-owner-contact').value.trim();
+        const otpOrPin = document.getElementById('mobile-owner-otp').value.trim();
+        const next = document.getElementById('mobile-new-pin').value.trim();
+        const validPin = (otpOrPin === ownerPin);
+        const validOtp = (contact && otpOrPin === '123456');
+        if (!validPin && !validOtp) {
+          mobilePinMsg.className = 'font-label text-label-sm text-light-error';
+          mobilePinMsg.textContent = lang === 'en' ? 'Enter valid Current PIN or Mobile/Email + OTP (123456).' : 'सही मौजूदा PIN या मोबाइल/ईमेल + OTP (123456) डालें।';
+          mobilePinMsg.hidden = false;
+          return;
+        }
+        if (!/^\d{4}$/.test(next)) {
+          mobilePinMsg.className = 'font-label text-label-sm text-light-error';
+          mobilePinMsg.textContent = lang === 'en' ? 'Enter a 4-digit PIN.' : '4 अंकों का नया PIN डालें।';
+          mobilePinMsg.hidden = false;
+          return;
+        }
+        ownerPin = next;
+        localStorage.setItem(PIN_KEY, ownerPin);
+        mobilePinMsg.className = 'font-label text-label-sm text-success';
+        mobilePinMsg.textContent = lang === 'en' ? 'PIN updated successfully!' : 'नया PIN सेव हो गया!';
+        mobilePinMsg.hidden = false;
+        mobilePinForm.reset();
+      });
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        lang = lang === 'en' ? 'hi' : 'en';
+        document.getElementById('lang-label').textContent = lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+        document.getElementById('owner-title').textContent = lang === 'en' ? 'Owner Control Panel' : 'ओनर कंट्रोल पैनल (PIN)';
+        document.getElementById('mobile-change-pin-label').textContent = lang === 'en' ? 'Change PIN' : 'PIN बदलें';
+        document.getElementById('visitor-title').textContent = lang === 'en' ? 'Visitor Tracker' : 'विज़िटर ट्रैकर';
+        document.getElementById('promo-title').textContent = lang === 'en' ? '24/7 Auto Social Promotion' : '24/7 ऑटो सोशल प्रमोशन';
+        document.getElementById('fee-title').textContent = lang === 'en' ? 'Fee Control & Uploads' : 'फ़ीस नियंत्रण और अपलोड';
+        document.getElementById('analysis-title').textContent = lang === 'en' ? 'Test Analysis & AI Approval' : 'टेस्ट विश्लेषण और AI स्वीकृति';
+      });
+      document.querySelectorAll('.mobile-announce-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.textContent = 'Announced';
+          btn.className = 'mobile-announce-btn px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        });
+      });
+      const exportMap = {
+        '../student-portal-android/StudentPortalAndroid.html': '../android_student_portal_en_hi/code.html',
+        '../live-lecture-classroom-android/LiveLectureClassroomAndroid.html': '../android_live_lecture_screen_share/code.html',
+        '../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html': '../android_objective_test_ai_result/code.html',
+        '../owner-control-hub-android/OwnerControlHubAndroid.html': '../android_owner_hub_pin_en_hi/code.html'
+      };
+      if (window.location.pathname.endsWith('/code.html')) {
+        document.querySelectorAll('a[href^="../"]').forEach(a => {
+          const mapped = exportMap[a.getAttribute('href')];
+          if (mapped) a.setAttribute('href', mapped);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
