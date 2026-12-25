@@ -373,6 +373,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         tabRec.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg';
         tabLive.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg';
       });
+      const exportMap = {
+        '../student-portal/StudentPortal.html': '../student_registration_class_9_12_portal/code.html',
+        '../live-lecture-classroom/LiveLectureClassroom.html': '../live_lecture_screen_share/code.html',
+        '../objective-test-ai-result/ObjectiveTestAIResult.html': '../objective_test_ai_result/code.html',
+        '../owner-control-hub/OwnerControlHub.html': '../owner_control_growth_hub_pin/code.html'
+      };
+      if (window.location.pathname.endsWith('/code.html')) {
+        document.querySelectorAll('a[href^="../"]').forEach(a => {
+          const mapped = exportMap[a.getAttribute('href')];
+          if (mapped) a.setAttribute('href', mapped);
+        });
+      }
     })();
   </script>
 

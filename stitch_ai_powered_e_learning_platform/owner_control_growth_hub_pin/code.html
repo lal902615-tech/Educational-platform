@@ -757,6 +757,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           label.textContent = 'Unit 3 Optics: Auto-Release On';
         }
       });
+      const exportMap = {
+        '../student-portal/StudentPortal.html': '../student_registration_class_9_12_portal/code.html',
+        '../live-lecture-classroom/LiveLectureClassroom.html': '../live_lecture_screen_share/code.html',
+        '../objective-test-ai-result/ObjectiveTestAIResult.html': '../objective_test_ai_result/code.html',
+        '../owner-control-hub/OwnerControlHub.html': '../owner_control_growth_hub_pin/code.html'
+      };
+      if (window.location.pathname.endsWith('/code.html')) {
+        document.querySelectorAll('a[href^="../"]').forEach(a => {
+          const mapped = exportMap[a.getAttribute('href')];
+          if (mapped) a.setAttribute('href', mapped);
+        });
+      }
     })();
   </script>
 

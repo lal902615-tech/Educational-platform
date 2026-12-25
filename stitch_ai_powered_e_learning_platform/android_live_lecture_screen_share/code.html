@@ -254,6 +254,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('chat-title').textContent = lang === 'en' ? 'Live Doubt Chat' : 'लाइव संदेह चैट';
         document.getElementById('rec-title').textContent = lang === 'en' ? "Young's Double Slit (48 min)" : 'यंग डबल स्लिट (48 मिनट)';
       });
+      const exportMap = {
+        '../student-portal-android/StudentPortalAndroid.html': '../android_student_portal_en_hi/code.html',
+        '../live-lecture-classroom-android/LiveLectureClassroomAndroid.html': '../android_live_lecture_screen_share/code.html',
+        '../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html': '../android_objective_test_ai_result/code.html',
+        '../owner-control-hub-android/OwnerControlHubAndroid.html': '../android_owner_hub_pin_en_hi/code.html'
+      };
+      if (window.location.pathname.endsWith('/code.html')) {
+        document.querySelectorAll('a[href^="../"]').forEach(a => {
+          const mapped = exportMap[a.getAttribute('href')];
+          if (mapped) a.setAttribute('href', mapped);
+        });
+      }
     })();
   </script>
 
