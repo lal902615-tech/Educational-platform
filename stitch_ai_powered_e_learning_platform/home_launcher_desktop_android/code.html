@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Launcher — Meridian Scholars</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#92D5A8',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#5D1800',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9DC',
+        'light-on-tertiary-container': '#571C26',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EF',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E6E9E3',
+        'light-surface-container-highest': '#E1E3DE',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#EFF2EC',
+        'light-inverse-primary': '#92D5A8',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#832600',
+        'dark-on-secondary-container': '#FFDBD0',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-tertiary-container': '#73323C',
+        'dark-on-tertiary-container': '#FFD9DC',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111411',
+        'dark-on-background': '#E1E3DE',
+        'dark-surface': '#111411',
+        'dark-surface-dim': '#111411',
+        'dark-surface-bright': '#363A36',
+        'dark-surface-container-lowest': '#0B0F0C',
+        'dark-surface-container-low': '#191C19',
+        'dark-surface-container': '#1D201D',
+        'dark-surface-container-high': '#272B27',
+        'dark-surface-container-highest': '#323632',
+        'dark-on-surface': '#E1E3DE',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E1E3DE',
+        'dark-inverse-on-surface': '#2E312E',
+        'dark-inverse-primary': '#296A45',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Launcher Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block leading-tight">Meridian Scholars</span>
+            <span id="launcher-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Platform Home Launcher • Classes 9–12</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="lang-toggle-btn" type="button" aria-label="Switch language between English and Hindi" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span id="lang-toggle-label" data-design-text-token="label-sm">EN / हिं</span>
+          </button>
+          <a href="../student-portal/StudentPortal.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+            <span id="launch-primary-label" data-design-text-token="label-lg">Open Student Portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Launcher Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Hero & Device Filter -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">apps</span>
+            MERIDIAN SCHOLARS LAUNCHER
+          </span>
+          <h1 id="hero-title" data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface">
+            All Platform Screens in One Place
+          </h1>
+          <p id="hero-desc" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Launch Desktop or Android views for Class 9–12 Student Portal, Live Classroom, Objective Tests with AI Results, and the PIN-protected Owner Control Hub.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant self-start md:self-auto" role="group" aria-label="Filter device views">
+          <button type="button" data-device-filter="all" class="device-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All (8)</button>
+          <button type="button" data-device-filter="desktop" class="device-filter-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md">Desktop (4)</button>
+          <button type="button" data-device-filter="android" class="device-filter-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md">Android (4)</button>
+        </div>
+      </section>
+
+      <!-- Desktop Screens Section -->
+      <section id="desktop-section" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="desktop-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">laptop_mac</span>
+            <span>Desktop Web App (1280px)</span>
+          </h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container font-label text-label-sm text-light-on-surface-variant">4 Screens</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <a href="../student-portal/StudentPortal.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-sm bg-light-surface-container-low text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person_add</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Student Portal</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Class 9–12 registration, paid courses, payment gateway &amp; Ask Any Question.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Open Screen</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="../live-lecture-classroom/LiveLectureClassroom.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">present_to_all</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Live Classroom</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live screen share whiteboard, doubt chat &amp; recorded video library.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Open Screen</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="../objective-test-ai-result/ObjectiveTestAIResult.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-sm bg-light-surface-container-low text-light-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">quiz</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Objective Tests &amp; AI</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Timed MCQ exam, AI auto-grading &amp; owner-restricted result confirmation.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Open Screen</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="../owner-control-hub/OwnerControlHub.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="w-10 h-10 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Owner Hub (PIN 4829)</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Visitor contacts, 24/7 social promo, fees, uploads &amp; result confirmation.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Open Screen</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Android Screens Section -->
+      <section id="android-section" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="android-heading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">smartphone</span>
+            <span>Android Mobile App (390px)</span>
+          </h2>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container font-label text-label-sm text-light-on-surface-variant">4 Screens</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+          <a href="../student-portal-android/StudentPortalAndroid.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm w-fit">Android • EN/HI</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Student Portal</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mobile Class 9–12 tabs, registration &amp; Ask Any Question.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Launch Mobile</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="../live-lecture-classroom-android/LiveLectureClassroomAndroid.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm w-fit">Android • LIVE</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Live Classroom</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mobile screen share stage, live doubt chat &amp; recorded lectures.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Launch Mobile</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container font-label text-label-sm text-light-on-surface w-fit">Android • AI Test</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Objective Tests</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mobile MCQ paper &amp; owner-confirmed AI result status.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Launch Mobile</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+
+          <a href="../owner-control-hub-android/OwnerControlHubAndroid.html" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm w-fit">Android • PIN</span>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Owner Hub</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mobile visitor contacts, 24/7 promo &amp; test result approval.</p>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span>Launch Mobile</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let lang = 'en';
+      const desktopSec = document.getElementById('desktop-section');
+      const androidSec = document.getElementById('android-section');
+
+      document.querySelectorAll('.device-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-device-filter');
+          document.querySelectorAll('.device-filter-btn').forEach(b => {
+            b.className = 'device-filter-btn px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant font-label text-label-md';
+          });
+          btn.className = 'device-filter-btn px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md';
+          desktopSec.hidden = (filter === 'android');
+          androidSec.hidden = (filter === 'desktop');
+        });
+      });
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        lang = lang === 'en' ? 'hi' : 'en';
+        document.getElementById('lang-toggle-label').textContent = lang === 'en' ? 'EN / हिं' : 'हिं / EN';
+        document.getElementById('hero-title').textContent = lang === 'en'
+          ? 'All Platform Screens in One Place'
+          : 'सभी प्लेटफॉर्म स्क्रीन एक ही जगह';
+        document.getElementById('hero-desc').textContent = lang === 'en'
+          ? 'Launch Desktop or Android views for Class 9–12 Student Portal, Live Classroom, Objective Tests with AI Results, and the PIN-protected Owner Control Hub.'
+          : 'कक्षा 9–12 स्टूडेंट पोर्टल, लाइव क्लासरूम, AI रिजल्ट वाले ऑब्जेक्टिव टेस्ट और PIN-सुरक्षित ओनर कंट्रोल हब के डेस्कटॉप या एंड्रॉइड व्यू यहाँ से खोलें।';
+        document.getElementById('launch-primary-label').textContent = lang === 'en'
+          ? 'Open Student Portal'
+          : 'स्टूडेंट पोर्टल खोलें';
+      });
+    })();
+  </script>
+
+
+</body></html>
