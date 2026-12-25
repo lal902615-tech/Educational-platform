@@ -211,21 +211,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </button>
       </section>
 
-      <!-- AI Result Card (Restricted / Pending Owner Confirmation) -->
+      <!-- AI Result Card -->
       <section id="mobile-ai-panel" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-center justify-between">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary inline-flex items-center gap-gutter-xs">
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
-            AI CHECKED • RESTRICTED
+            AI-GENERATED RESULT
           </span>
-          <span id="mobile-result-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending Owner</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums">36 / 40 (90%)</span>
         </div>
-        <p id="mobile-result-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-          AI has auto-graded your test &amp; assignment. Result will be announced once the Owner confirms release.
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          100% accuracy in Lens Maker Formula. Recommended: review Wavefront Interference at 18:40 in recorded lecture.
         </p>
-        <button id="mobile-confirm-btn" type="button" class="w-full min-h-10 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md">
-          Simulate Owner Confirmation
-        </button>
       </section>
 
     </main>
@@ -255,7 +252,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       let lang = 'en';
-      let confirmed = false;
       document.getElementById('lang-toggle-btn').addEventListener('click', () => {
         lang = lang === 'en' ? 'hi' : 'en';
         document.getElementById('lang-label').textContent = lang === 'en' ? 'EN / हिं' : 'हिं / EN';
@@ -266,35 +262,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ? 'Submit & Generate AI Result'
           : 'सबमिट करें और AI परिणाम देखें';
       });
-      document.getElementById('mobile-confirm-btn').addEventListener('click', () => {
-        confirmed = !confirmed;
-        const badge = document.getElementById('mobile-result-badge');
-        const desc = document.getElementById('mobile-result-desc');
-        const btn = document.getElementById('mobile-confirm-btn');
-        if (confirmed) {
-          badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm tabular-nums';
-          badge.textContent = '36 / 40 (90%)';
-          desc.textContent = 'Owner confirmed! 100% accuracy in Lens Maker Formula. Recommended: review Wavefront Interference at 18:40.';
-          btn.textContent = 'Restrict Result Again';
-        } else {
-          badge.className = 'px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
-          badge.textContent = 'Pending Owner';
-          desc.textContent = 'AI has auto-graded your test & assignment. Result will be announced once the Owner confirms release.';
-          btn.textContent = 'Simulate Owner Confirmation';
-        }
-      });
-      const exportMap = {
-        '../student-portal-android/StudentPortalAndroid.html': '../android_student_portal_en_hi/code.html',
-        '../live-lecture-classroom-android/LiveLectureClassroomAndroid.html': '../android_live_lecture_screen_share/code.html',
-        '../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html': '../android_objective_test_ai_result/code.html',
-        '../owner-control-hub-android/OwnerControlHubAndroid.html': '../android_owner_hub_pin_en_hi/code.html'
-      };
-      if (window.location.pathname.endsWith('/code.html')) {
-        document.querySelectorAll('a[href^="../"]').forEach(a => {
-          const mapped = exportMap[a.getAttribute('href')];
-          if (mapped) a.setAttribute('href', mapped);
-        });
-      }
     })();
   </script>
 

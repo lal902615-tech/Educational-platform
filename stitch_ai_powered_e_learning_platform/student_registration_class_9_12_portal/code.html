@@ -195,10 +195,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
             <span id="lang-toggle-label" data-design-text-token="label-sm">EN / हिं</span>
           </button>
-          <button id="open-student-pin-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs min-h-10 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change shrink-0">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">key</span>
-            <span data-design-text-token="label-md">Student PIN</span>
-          </button>
           <button id="open-register-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md sm:text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
             <span id="reg-btn-text" data-design-text-token="label-lg">Student Registration</span>
@@ -366,61 +362,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Ask Any Question (Student Doubt Desk) -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-lg">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
-          <div>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">STUDENT DOUBT DESK • EN / हिं</span>
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface mt-gutter-xs">Ask Any Question</h2>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              Post your academic doubts for Class 9–12 in English or Hindi and get teacher &amp; AI-guided answers.
-            </p>
-          </div>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm w-fit">24/7 Doubt Support</span>
-        </div>
-
-        <form id="ask-question-form" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
-          <label class="md:col-span-3 flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Subject</span>
-            <select id="ask-subject" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
-              <option>Physics (Class 12)</option>
-              <option>Mathematics (Class 10)</option>
-              <option>Chemistry (Class 11)</option>
-              <option>Science (Class 9)</option>
-            </select>
-          </label>
-          <label class="md:col-span-7 flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Your question</span>
-            <input id="ask-input" type="text" required placeholder="Type your question in English or Hindi..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </label>
-          <div class="md:col-span-2">
-            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
-              <span data-design-text-token="label-lg">Ask</span>
-            </button>
-          </div>
-        </form>
-
-        <div id="qa-feed" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-          <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Physics (Class 12) • Aarav S.</span>
-              <span class="font-label text-label-sm text-success">Answered</span>
-            </div>
-            <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Why does focal length increase when a glass lens is placed in water?</p>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Refractive index contrast (μ_lens / μ_medium − 1) drops from 0.5 to 0.128, so rays bend less.</p>
-          </div>
-          <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
-            <div class="flex items-center justify-between">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Mathematics (Class 10) • Priya K.</span>
-              <span class="font-label text-label-sm text-success">Answered</span>
-            </div>
-            <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">द्विघात समीकरण में विविक्तकर (D) शून्य होने पर मूल कैसे होते हैं?</p>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">जब D = 0 होता है, तो दोनों मूल वास्तविक और बराबर (Real &amp; Equal) होते हैं।</p>
-          </div>
-        </div>
-      </section>
-
       <!-- Inline Student Registration Banner -->
       <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter-lg">
         <div class="flex flex-col gap-gutter-xs max-w-xl">
@@ -533,102 +474,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </div>
 
-    <!-- Student Account PIN Change / Reset Modal -->
-    <div id="student-pin-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-inverse-surface/50">
-      <div role="dialog" aria-modal="true" aria-labelledby="student-pin-modal-title" class="bg-light-surface-container-lowest border border-light-outline-variant rounded max-w-md w-full p-gutter-xl flex flex-col gap-gutter-lg">
-        <header class="flex items-start justify-between gap-gutter-md">
-          <div>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">STUDENT ACCOUNT SECURITY</span>
-            <h2 id="student-pin-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface mt-gutter-xs">Change / Reset Student PIN</h2>
-          </div>
-          <button id="close-student-pin-btn" type="button" aria-label="Close student PIN dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-sm border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-          </button>
-        </header>
-
-        <form id="student-pin-form" class="flex flex-col gap-gutter-md">
-          <div>
-            <label for="student-recovery-contact" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">Registered Mobile Number or Email</label>
-            <div class="flex gap-gutter-xs">
-              <input id="student-recovery-contact" type="text" required placeholder="+91 98765 43210 or student@edu.in" class="flex-1 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-              <button id="send-student-otp-btn" type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container border border-light-outline-variant font-label text-label-md text-light-primary hover:bg-light-surface-container-high shrink-0">Send OTP</button>
-            </div>
-          </div>
-          <p id="student-otp-sent-note" hidden class="font-label text-label-sm text-success">OTP sent to your mobile/email (Demo OTP: 123456).</p>
-          <div>
-            <label for="student-otp-input" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">Enter 6-Digit OTP</label>
-            <input id="student-otp-input" type="text" maxlength="6" inputmode="numeric" required placeholder="123456" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-center tracking-widest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </div>
-          <div>
-            <label for="student-new-pin-input" class="font-label text-label-md text-light-on-surface block mb-gutter-xs">New 4-Digit Student PIN</label>
-            <input id="student-new-pin-input" type="password" maxlength="4" inputmode="numeric" required placeholder="••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-center tracking-widest focus:border-light-primary focus:ring-1 focus:ring-light-primary">
-          </div>
-          <p id="student-pin-err" hidden class="font-label text-label-sm text-light-error"></p>
-          <p id="student-pin-ok" hidden class="font-label text-label-sm text-success">Student PIN updated successfully!</p>
-          <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
-            <button id="cancel-student-pin-btn" type="button" class="px-gutter-md py-gutter-sm min-h-10 rounded-sm border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
-              Cancel
-            </button>
-            <button type="submit" class="px-gutter-lg py-gutter-sm min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
-              Verify &amp; Save PIN
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
   </div>
 
   <script>
     (function () {
-      const studentPinModal = document.getElementById('student-pin-modal');
-      const studentPinForm = document.getElementById('student-pin-form');
-      const studentOtpNote = document.getElementById('student-otp-sent-note');
-      const studentPinErr = document.getElementById('student-pin-err');
-      const studentPinOk = document.getElementById('student-pin-ok');
-
-      document.getElementById('open-student-pin-btn').addEventListener('click', () => {
-        studentPinForm.reset();
-        studentOtpNote.hidden = true;
-        studentPinErr.hidden = true;
-        studentPinOk.hidden = true;
-        studentPinModal.hidden = false;
-      });
-      const closeStudentPin = () => { studentPinModal.hidden = true; };
-      document.getElementById('close-student-pin-btn').addEventListener('click', closeStudentPin);
-      document.getElementById('cancel-student-pin-btn').addEventListener('click', closeStudentPin);
-
-      document.getElementById('send-student-otp-btn').addEventListener('click', () => {
-        const contact = document.getElementById('student-recovery-contact').value.trim();
-        if (!contact) {
-          studentPinErr.textContent = 'Enter your registered mobile number or email first.';
-          studentPinErr.hidden = false;
-          return;
-        }
-        studentPinErr.hidden = true;
-        studentOtpNote.hidden = false;
-      });
-
-      studentPinForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const contact = document.getElementById('student-recovery-contact').value.trim();
-        const otp = document.getElementById('student-otp-input').value.trim();
-        const nextPin = document.getElementById('student-new-pin-input').value.trim();
-        studentPinErr.hidden = true;
-        studentPinOk.hidden = true;
-        if (!contact || otp !== '123456') {
-          studentPinErr.textContent = 'Enter mobile/email and valid OTP (Demo: 123456).';
-          studentPinErr.hidden = false;
-          return;
-        }
-        if (!/^\d{4}$/.test(nextPin)) {
-          studentPinErr.textContent = 'Student PIN must be exactly 4 digits.';
-          studentPinErr.hidden = false;
-          return;
-        }
-        localStorage.setItem('meridian_student_pin', nextPin);
-        studentPinOk.hidden = false;
-      });
       const classData = {
         '9': { heading: 'Class 9 — Foundation Track', sub: 'Science, Mathematics & Social Studies', live: 'Linear Equations & Coordinate Geometry', time: 'Starts at 4:00 PM • 52 registered', fee: '₹1,800 / term' },
         '10': { heading: 'Class 10 — Board Exam Track', sub: 'Physics, Chemistry, Biology & Maths', live: 'Trigonometry Identities Live Workshop', time: 'Starts at 5:30 PM • 96 registered', fee: '₹2,200 / term' },
@@ -685,32 +534,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('confirm-pay-btn').addEventListener('click', () => {
         document.getElementById('pay-success-msg').hidden = false;
       });
-
-      document.getElementById('ask-question-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('ask-input');
-        const subj = document.getElementById('ask-subject').value;
-        const text = input.value.trim();
-        if (!text) return;
-        const card = document.createElement('div');
-        card.className = 'p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs';
-        card.innerHTML = '<div class="flex items-center justify-between"><span class="font-label text-label-sm text-light-primary">' + subj + ' • You</span><span class="font-label text-label-sm text-light-secondary">Pending</span></div><p class="font-headline text-title-md text-light-on-surface"></p><p class="font-body text-body-md text-light-on-surface-variant">Queued for teacher &amp; AI tutor response.</p>';
-        card.querySelector('p').textContent = text;
-        document.getElementById('qa-feed').prepend(card);
-        input.value = '';
-      });
-      const exportMap = {
-        '../student-portal/StudentPortal.html': '../student_registration_class_9_12_portal/code.html',
-        '../live-lecture-classroom/LiveLectureClassroom.html': '../live_lecture_screen_share/code.html',
-        '../objective-test-ai-result/ObjectiveTestAIResult.html': '../objective_test_ai_result/code.html',
-        '../owner-control-hub/OwnerControlHub.html': '../owner_control_growth_hub_pin/code.html'
-      };
-      if (window.location.pathname.endsWith('/code.html')) {
-        document.querySelectorAll('a[href^="../"]').forEach(a => {
-          const mapped = exportMap[a.getAttribute('href')];
-          if (mapped) a.setAttribute('href', mapped);
-        });
-      }
     })();
   </script>
 

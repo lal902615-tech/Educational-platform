@@ -287,74 +287,58 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- View 2: AI-Generated Result (shown after submission) -->
       <section id="ai-result-view" hidden class="flex flex-col gap-gutter-lg">
-        <!-- Owner Restriction & Confirmation Banner -->
-        <div id="owner-restriction-banner" class="p-gutter-md rounded border border-light-outline-variant bg-warning-container text-on-warning-container flex flex-wrap items-center justify-between gap-gutter-md">
-          <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock_clock</span>
-            <div>
-              <p id="release-banner-title" data-design-text-token="label-lg" class="font-label text-label-lg">Test Restricted by Owner • Pending Confirmation</p>
-              <p id="release-banner-desc" data-design-text-token="body-md" class="font-body text-body-md">AI has auto-checked your test &amp; assignment. Result will be announced once the Owner confirms release.</p>
-            </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl grid grid-cols-1 md:grid-cols-4 gap-gutter-lg items-center">
+          <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary inline-flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+              AI-GENERATED STUDENT RESULT
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Strong mastery in Lens Maker Formula</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Evaluated 10 responses in 0.8s. Review 1 conceptual gap in Wavefront Interference below.
+            </p>
           </div>
-          <button id="simulate-owner-confirm-btn" type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
-            Simulate Owner Confirmation
-          </button>
+          <div class="p-gutter-md rounded-sm bg-success-container text-on-success-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm block">Final Score</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">36 / 40</span>
+          </div>
+          <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Accuracy &amp; Rank</span>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">90% • #4 / 84</span>
+          </div>
         </div>
 
-        <div id="ai-result-details" class="flex flex-col gap-gutter-lg" hidden>
-          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl grid grid-cols-1 md:grid-cols-4 gap-gutter-lg items-center">
-            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary inline-flex items-center gap-gutter-xs">
-                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
-                AI-GENERATED STUDENT RESULT • OWNER CONFIRMED
-              </span>
-              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Strong mastery in Lens Maker Formula</h2>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-                Evaluated 10 responses in 0.8s. Review 1 conceptual gap in Wavefront Interference below.
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">AI Topic Breakdown</h3>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Lens Maker &amp; Refraction</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">100% (5/5)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Prism &amp; Dispersion</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">100% (3/3)</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-md" class="font-body text-body-md">Wavefront Interference</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">50% (1/2)</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">AI Recommended Next Step</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
+                Rewatch timestamp 18:40 in the recorded lecture &#34;Young&#39;s Double Slit &amp; Fringe Width&#34; to close your Wavefront Interference gap.
               </p>
             </div>
-            <div class="p-gutter-md rounded-sm bg-success-container text-on-success-container">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm block">Final Score</span>
-              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">36 / 40</span>
-            </div>
-            <div class="p-gutter-md rounded-sm bg-light-surface-container-low border border-light-outline-variant">
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Accuracy &amp; Rank</span>
-              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">90% • #4 / 84</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
-              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">AI Topic Breakdown</h3>
-              <div class="flex flex-col gap-gutter-sm">
-                <div class="flex items-center justify-between">
-                  <span data-design-text-token="body-md" class="font-body text-body-md">Lens Maker &amp; Refraction</span>
-                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">100% (5/5)</span>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span data-design-text-token="body-md" class="font-body text-body-md">Prism &amp; Dispersion</span>
-                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">100% (3/3)</span>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span data-design-text-token="body-md" class="font-body text-body-md">Wavefront Interference</span>
-                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">50% (1/2)</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
-              <div>
-                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">AI Recommended Next Step</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs">
-                  Rewatch timestamp 18:40 in the recorded lecture &#34;Young&#39;s Double Slit &amp; Fringe Width&#34; to close your Wavefront Interference gap.
-                </p>
-              </div>
-              <a href="../live-lecture-classroom/LiveLectureClassroom.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container w-fit">
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
-                <span data-design-text-token="label-lg">Open Recorded Lecture</span>
-              </a>
-            </article>
-          </div>
+            <a href="../live-lecture-classroom/LiveLectureClassroom.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container w-fit">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-lg">Open Recorded Lecture</span>
+            </a>
+          </article>
         </div>
       </section>
 
@@ -367,10 +351,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const aiView = document.getElementById('ai-result-view');
       const toggleBtn = document.getElementById('toggle-mode-btn');
       const toggleLabel = document.getElementById('toggle-mode-label');
-      const confirmBtn = document.getElementById('simulate-owner-confirm-btn');
-      const banner = document.getElementById('owner-restriction-banner');
-      const details = document.getElementById('ai-result-details');
-      let ownerConfirmed = false;
 
       function showAI() {
         testView.hidden = true;
@@ -383,38 +363,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         toggleLabel.textContent = 'Preview AI Result';
       }
 
-      confirmBtn.addEventListener('click', () => {
-        ownerConfirmed = !ownerConfirmed;
-        details.hidden = !ownerConfirmed;
-        if (ownerConfirmed) {
-          banner.className = 'p-gutter-md rounded border border-light-outline-variant bg-success-container text-on-success-container flex flex-wrap items-center justify-between gap-gutter-md';
-          document.getElementById('release-banner-title').textContent = 'Result Announced by Owner';
-          document.getElementById('release-banner-desc').textContent = 'Owner confirmed the AI-checked test & assignment evaluation.';
-          confirmBtn.textContent = 'Restrict Result Again';
-        } else {
-          banner.className = 'p-gutter-md rounded border border-light-outline-variant bg-warning-container text-on-warning-container flex flex-wrap items-center justify-between gap-gutter-md';
-          document.getElementById('release-banner-title').textContent = 'Test Restricted by Owner • Pending Confirmation';
-          document.getElementById('release-banner-desc').textContent = 'AI has auto-checked your test & assignment. Result will be announced once the Owner confirms release.';
-          confirmBtn.textContent = 'Simulate Owner Confirmation';
-        }
-      });
-
       document.getElementById('submit-test-btn').addEventListener('click', showAI);
       toggleBtn.addEventListener('click', () => {
         if (aiView.hidden) showAI(); else showTest();
       });
-      const exportMap = {
-        '../student-portal/StudentPortal.html': '../student_registration_class_9_12_portal/code.html',
-        '../live-lecture-classroom/LiveLectureClassroom.html': '../live_lecture_screen_share/code.html',
-        '../objective-test-ai-result/ObjectiveTestAIResult.html': '../objective_test_ai_result/code.html',
-        '../owner-control-hub/OwnerControlHub.html': '../owner_control_growth_hub_pin/code.html'
-      };
-      if (window.location.pathname.endsWith('/code.html')) {
-        document.querySelectorAll('a[href^="../"]').forEach(a => {
-          const mapped = exportMap[a.getAttribute('href')];
-          if (mapped) a.setAttribute('href', mapped);
-        });
-      }
     })();
   </script>
 

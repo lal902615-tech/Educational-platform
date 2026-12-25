@@ -180,41 +180,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 px-gutter-md py-gutter-lg pb-24 flex flex-col gap-gutter-lg">
 
       <!-- Owner PIN Control Status -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">PIN VERIFIED</span>
-            <h1 id="owner-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Owner Control Panel</h1>
-          </div>
-          <button id="mobile-change-pin-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-9 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>
-            <span id="mobile-change-pin-label">Change PIN</span>
-          </button>
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-sm">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">PIN VERIFIED (4829)</span>
+          <h1 id="owner-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Owner Control Panel</h1>
         </div>
-
-        <form id="mobile-change-pin-form" hidden class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-          <div>
-            <label for="mobile-owner-contact" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Owner Mobile Number or Email</label>
-            <div class="flex gap-gutter-xs">
-              <input id="mobile-owner-contact" type="text" placeholder="+91 98765 43210 or owner@edu.in" class="flex-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md">
-              <button id="mobile-send-owner-otp-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-primary shrink-0">Send OTP</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <div>
-              <label for="mobile-owner-otp" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">OTP (or Current PIN)</label>
-              <input id="mobile-owner-otp" type="text" maxlength="6" inputmode="numeric" placeholder="123456" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
-            </div>
-            <div>
-              <label for="mobile-new-pin" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">New 4-Digit PIN</label>
-              <input id="mobile-new-pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
-            </div>
-          </div>
-          <p id="mobile-pin-msg" hidden class="font-label text-label-sm text-success"></p>
-          <button type="submit" class="w-full min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
-            Verify &amp; Save New PIN
-          </button>
-        </form>
+        <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Unlocked</span>
       </section>
 
       <!-- Visitor Tracker -->
@@ -231,23 +202,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Registrations</span>
             <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-light-primary tabular-nums">+38</span>
-          </div>
-        </div>
-        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Collected Contacts (Visited &amp; Registered)</span>
-          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
-            <div>
-              <p class="font-label text-label-md text-light-on-surface">Ananya Verma • Class 12</p>
-              <p class="font-mono text-mono-sm text-light-on-surface-variant">+91 98765 43210</p>
-            </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Registered</span>
-          </div>
-          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
-            <div>
-              <p class="font-label text-label-md text-light-on-surface">Rohit (Jaipur) • Class 10</p>
-              <p class="font-mono text-mono-sm text-light-on-surface-variant">+91 98290 11402</p>
-            </div>
-            <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Visited</span>
           </div>
         </div>
       </section>
@@ -283,40 +237,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
-      <!-- Student Test & Assignment Analysis (AI Checked + Owner Confirmation) -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
-        <div class="flex items-center justify-between gap-gutter-xs">
-          <h2 id="analysis-title" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Test Analysis &amp; AI Approval</h2>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Restricted</span>
-        </div>
-        <div class="grid grid-cols-2 gap-gutter-sm">
-          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low">
-            <span class="font-label text-label-sm text-light-on-surface-variant block">Attempted</span>
-            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">84 Students</span>
-          </div>
-          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low">
-            <span class="font-label text-label-sm text-light-on-surface-variant block">AI Auto-Check</span>
-            <span class="font-mono text-mono-md text-light-primary tabular-nums">100% Graded</span>
-          </div>
-        </div>
-        <div class="flex flex-col gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
-          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
-            <div>
-              <p class="font-label text-label-md text-light-on-surface">Ananya • Unit 3 Optics</p>
-              <p class="font-mono text-mono-sm text-success tabular-nums">AI: 36/40 • Restricted</p>
-            </div>
-            <button type="button" class="mobile-announce-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Announce</button>
-          </div>
-          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
-            <div>
-              <p class="font-label text-label-md text-light-on-surface">Kabir • Assignment #4</p>
-              <p class="font-mono text-mono-sm text-success tabular-nums">AI: 18/20 • Pending</p>
-            </div>
-            <button type="button" class="mobile-announce-btn px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Announce</button>
-          </div>
-        </div>
-      </section>
-
     </main>
 
     <!-- Android Bottom Navigation Bar -->
@@ -344,86 +264,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       let lang = 'en';
-      const PIN_KEY = 'meridian_owner_pin';
-      let ownerPin = localStorage.getItem(PIN_KEY) || '4829';
-
-      const mobilePinBtn = document.getElementById('mobile-change-pin-btn');
-      const mobilePinForm = document.getElementById('mobile-change-pin-form');
-      const mobilePinMsg = document.getElementById('mobile-pin-msg');
-
-      mobilePinBtn.addEventListener('click', () => {
-        mobilePinForm.hidden = !mobilePinForm.hidden;
-        mobilePinMsg.hidden = true;
-      });
-
-      document.getElementById('mobile-send-owner-otp-btn').addEventListener('click', () => {
-        const contact = document.getElementById('mobile-owner-contact').value.trim();
-        if (!contact) {
-          mobilePinMsg.className = 'font-label text-label-sm text-light-error';
-          mobilePinMsg.textContent = lang === 'en' ? 'Enter mobile number or email first.' : 'पहले मोबाइल नंबर या ईमेल डालें।';
-          mobilePinMsg.hidden = false;
-          return;
-        }
-        mobilePinMsg.className = 'font-label text-label-sm text-success';
-        mobilePinMsg.textContent = lang === 'en' ? 'OTP sent! (Demo OTP: 123456)' : 'OTP भेज दिया गया! (डेमो OTP: 123456)';
-        mobilePinMsg.hidden = false;
-      });
-
-      mobilePinForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const contact = document.getElementById('mobile-owner-contact').value.trim();
-        const otpOrPin = document.getElementById('mobile-owner-otp').value.trim();
-        const next = document.getElementById('mobile-new-pin').value.trim();
-        const validPin = (otpOrPin === ownerPin);
-        const validOtp = (contact && otpOrPin === '123456');
-        if (!validPin && !validOtp) {
-          mobilePinMsg.className = 'font-label text-label-sm text-light-error';
-          mobilePinMsg.textContent = lang === 'en' ? 'Enter valid Current PIN or Mobile/Email + OTP (123456).' : 'सही मौजूदा PIN या मोबाइल/ईमेल + OTP (123456) डालें।';
-          mobilePinMsg.hidden = false;
-          return;
-        }
-        if (!/^\d{4}$/.test(next)) {
-          mobilePinMsg.className = 'font-label text-label-sm text-light-error';
-          mobilePinMsg.textContent = lang === 'en' ? 'Enter a 4-digit PIN.' : '4 अंकों का नया PIN डालें।';
-          mobilePinMsg.hidden = false;
-          return;
-        }
-        ownerPin = next;
-        localStorage.setItem(PIN_KEY, ownerPin);
-        mobilePinMsg.className = 'font-label text-label-sm text-success';
-        mobilePinMsg.textContent = lang === 'en' ? 'PIN updated successfully!' : 'नया PIN सेव हो गया!';
-        mobilePinMsg.hidden = false;
-        mobilePinForm.reset();
-      });
-
       document.getElementById('lang-toggle-btn').addEventListener('click', () => {
         lang = lang === 'en' ? 'hi' : 'en';
         document.getElementById('lang-label').textContent = lang === 'en' ? 'EN / हिं' : 'हिं / EN';
         document.getElementById('owner-title').textContent = lang === 'en' ? 'Owner Control Panel' : 'ओनर कंट्रोल पैनल (PIN)';
-        document.getElementById('mobile-change-pin-label').textContent = lang === 'en' ? 'Change PIN' : 'PIN बदलें';
         document.getElementById('visitor-title').textContent = lang === 'en' ? 'Visitor Tracker' : 'विज़िटर ट्रैकर';
         document.getElementById('promo-title').textContent = lang === 'en' ? '24/7 Auto Social Promotion' : '24/7 ऑटो सोशल प्रमोशन';
         document.getElementById('fee-title').textContent = lang === 'en' ? 'Fee Control & Uploads' : 'फ़ीस नियंत्रण और अपलोड';
-        document.getElementById('analysis-title').textContent = lang === 'en' ? 'Test Analysis & AI Approval' : 'टेस्ट विश्लेषण और AI स्वीकृति';
       });
-      document.querySelectorAll('.mobile-announce-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          btn.textContent = 'Announced';
-          btn.className = 'mobile-announce-btn px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
-        });
-      });
-      const exportMap = {
-        '../student-portal-android/StudentPortalAndroid.html': '../android_student_portal_en_hi/code.html',
-        '../live-lecture-classroom-android/LiveLectureClassroomAndroid.html': '../android_live_lecture_screen_share/code.html',
-        '../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html': '../android_objective_test_ai_result/code.html',
-        '../owner-control-hub-android/OwnerControlHubAndroid.html': '../android_owner_hub_pin_en_hi/code.html'
-      };
-      if (window.location.pathname.endsWith('/code.html')) {
-        document.querySelectorAll('a[href^="../"]').forEach(a => {
-          const mapped = exportMap[a.getAttribute('href')];
-          if (mapped) a.setAttribute('href', mapped);
-        });
-      }
     })();
   </script>
 

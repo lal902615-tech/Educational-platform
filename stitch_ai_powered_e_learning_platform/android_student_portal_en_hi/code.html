@@ -217,33 +217,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
           <span id="reg-cta" data-design-text-token="label-lg">Register Student Now</span>
         </button>
-        <button id="mobile-student-pin-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-9 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm">
-          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">key</span>
-          <span id="mobile-student-pin-label">Change / Reset Student PIN (Mobile / Email)</span>
-        </button>
-        <form id="mobile-student-pin-form" hidden class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-          <div>
-            <label for="mobile-student-contact" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">Student Mobile Number or Email</label>
-            <div class="flex gap-gutter-xs">
-              <input id="mobile-student-contact" type="text" placeholder="+91 98765 43210 or student@edu.in" class="flex-1 rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-md">
-              <button id="mobile-send-student-otp-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-primary shrink-0">Send OTP</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <div>
-              <label for="mobile-student-otp" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">OTP (Demo: 123456)</label>
-              <input id="mobile-student-otp" type="text" maxlength="6" inputmode="numeric" placeholder="123456" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
-            </div>
-            <div>
-              <label for="mobile-student-new-pin" class="font-label text-label-sm text-light-on-surface-variant block mb-gutter-xs">New 4-Digit PIN</label>
-              <input id="mobile-student-new-pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-mono text-mono-md text-center tracking-widest">
-            </div>
-          </div>
-          <p id="mobile-student-pin-msg" hidden class="font-label text-label-sm text-success"></p>
-          <button type="submit" class="w-full min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md">
-            Verify &amp; Save Student PIN
-          </button>
-        </form>
       </section>
 
       <!-- Paid Content & Payment Gateway -->
@@ -283,26 +256,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </footer>
         </article>
-      </section>
-
-      <!-- Ask Any Question (Student Doubt Desk) -->
-      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between">
-          <h2 id="ask-heading" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Ask Any Question</h2>
-          <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">24/7</span>
-        </div>
-        <form id="mobile-ask-form" class="flex flex-col gap-gutter-sm">
-          <input id="mobile-ask-input" type="text" required placeholder="Type your doubt (EN / हिं)..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface">
-          <button type="submit" class="w-full min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
-            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
-            <span id="ask-cta" data-design-text-token="label-md">Submit Question</span>
-          </button>
-        </form>
-        <div id="mobile-qa-feed" class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Class 12 Physics • Answered</span>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface font-semibold">Why does focal length increase in water?</p>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Relative refractive index drops, so light rays bend less.</p>
-        </div>
       </section>
 
     </main>
@@ -362,78 +315,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('reg-desc').textContent = c.regDesc;
         document.getElementById('reg-cta').textContent = c.regCta;
         document.getElementById('paid-heading').textContent = c.paidHeading;
-        document.getElementById('ask-heading').textContent = lang === 'en' ? 'Ask Any Question' : 'कोई भी प्रश्न पूछें';
-        document.getElementById('ask-cta').textContent = lang === 'en' ? 'Submit Question' : 'प्रश्न भेजें';
         document.getElementById('lang-label').textContent = c.langLabel;
       });
-
-      const mobileStudentPinForm = document.getElementById('mobile-student-pin-form');
-      const mobileStudentPinMsg = document.getElementById('mobile-student-pin-msg');
-
-      document.getElementById('mobile-student-pin-btn').addEventListener('click', () => {
-        mobileStudentPinForm.hidden = !mobileStudentPinForm.hidden;
-        mobileStudentPinMsg.hidden = true;
-      });
-
-      document.getElementById('mobile-send-student-otp-btn').addEventListener('click', () => {
-        const contact = document.getElementById('mobile-student-contact').value.trim();
-        if (!contact) {
-          mobileStudentPinMsg.className = 'font-label text-label-sm text-light-error';
-          mobileStudentPinMsg.textContent = lang === 'en' ? 'Enter mobile number or email first.' : 'पहले मोबाइल नंबर या ईमेल डालें।';
-          mobileStudentPinMsg.hidden = false;
-          return;
-        }
-        mobileStudentPinMsg.className = 'font-label text-label-sm text-success';
-        mobileStudentPinMsg.textContent = lang === 'en' ? 'OTP sent! (Demo OTP: 123456)' : 'OTP भेज दिया गया! (डेमो OTP: 123456)';
-        mobileStudentPinMsg.hidden = false;
-      });
-
-      mobileStudentPinForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const contact = document.getElementById('mobile-student-contact').value.trim();
-        const otp = document.getElementById('mobile-student-otp').value.trim();
-        const nextPin = document.getElementById('mobile-student-new-pin').value.trim();
-        if (!contact || otp !== '123456') {
-          mobileStudentPinMsg.className = 'font-label text-label-sm text-light-error';
-          mobileStudentPinMsg.textContent = lang === 'en' ? 'Enter mobile/email and OTP (123456).' : 'मोबाइल/ईमेल और सही OTP (123456) डालें।';
-          mobileStudentPinMsg.hidden = false;
-          return;
-        }
-        if (!/^\d{4}$/.test(nextPin)) {
-          mobileStudentPinMsg.className = 'font-label text-label-sm text-light-error';
-          mobileStudentPinMsg.textContent = lang === 'en' ? 'Enter a 4-digit Student PIN.' : '4 अंकों का नया स्टूडेंट PIN डालें।';
-          mobileStudentPinMsg.hidden = false;
-          return;
-        }
-        localStorage.setItem('meridian_student_pin', nextPin);
-        mobileStudentPinMsg.className = 'font-label text-label-sm text-success';
-        mobileStudentPinMsg.textContent = lang === 'en' ? 'Student PIN saved!' : 'स्टूडेंट PIN सेव हो गया!';
-        mobileStudentPinMsg.hidden = false;
-        mobileStudentPinForm.reset();
-      });
-
-      document.getElementById('mobile-ask-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = document.getElementById('mobile-ask-input');
-        const text = input.value.trim();
-        if (!text) return;
-        const feed = document.getElementById('mobile-qa-feed');
-        feed.innerHTML = '<span class="font-label text-label-sm text-light-secondary">Just Now • Queued</span><p class="font-body text-body-md text-light-on-surface font-semibold"></p><p class="font-body text-body-md text-light-on-surface-variant">Sent to Class 12 faculty &amp; AI tutor.</p>';
-        feed.querySelector('p').textContent = text;
-        input.value = '';
-      });
-      const exportMap = {
-        '../student-portal-android/StudentPortalAndroid.html': '../android_student_portal_en_hi/code.html',
-        '../live-lecture-classroom-android/LiveLectureClassroomAndroid.html': '../android_live_lecture_screen_share/code.html',
-        '../objective-test-ai-result-android/ObjectiveTestAIResultAndroid.html': '../android_objective_test_ai_result/code.html',
-        '../owner-control-hub-android/OwnerControlHubAndroid.html': '../android_owner_hub_pin_en_hi/code.html'
-      };
-      if (window.location.pathname.endsWith('/code.html')) {
-        document.querySelectorAll('a[href^="../"]').forEach(a => {
-          const mapped = exportMap[a.getAttribute('href')];
-          if (mapped) a.setAttribute('href', mapped);
-        });
-      }
     })();
   </script>
 
