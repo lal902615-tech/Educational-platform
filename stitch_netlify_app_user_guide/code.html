@@ -1,0 +1,1248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Scholars — Unified Classes 9–12 App</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#00236F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A8A',
+        'light-on-primary-container': '#90A8FF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FE932C',
+        'light-on-secondary-container': '#663500',
+        'light-tertiary': '#4B1C00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#6E2C00',
+        'light-on-tertiary-container': '#F39461',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B21',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#DAD9E1',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3FA',
+        'light-surface-container': '#EEEDF4',
+        'light-surface-container-high': '#E9E7EF',
+        'light-surface-container-highest': '#E3E1E9',
+        'light-on-surface': '#1A1B21',
+        'light-surface-variant': '#E1E1EF',
+        'light-on-surface-variant': '#444651',
+        'light-outline': '#757682',
+        'light-outline-variant': '#C5C5D3',
+        'light-inverse-surface': '#2F3036',
+        'light-inverse-on-surface': '#F1F0F7',
+        'light-inverse-primary': '#B6C4FF',
+        'dark-primary': '#B6C4FF',
+        'dark-on-primary': '#05297A',
+        'dark-primary-container': '#1E3A8A',
+        'dark-on-primary-container': '#90A8FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#D97707',
+        'dark-on-secondary-container': '#3C1C00',
+        'dark-tertiary': '#FFB691',
+        'dark-on-tertiary': '#552000',
+        'dark-tertiary-container': '#6E2C00',
+        'dark-on-tertiary-container': '#F39461',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121318',
+        'dark-on-background': '#E3E1E9',
+        'dark-surface': '#121318',
+        'dark-surface-dim': '#121318',
+        'dark-surface-bright': '#38393F',
+        'dark-surface-container-lowest': '#0D0E13',
+        'dark-surface-container-low': '#1A1B21',
+        'dark-surface-container': '#1E1F25',
+        'dark-surface-container-high': '#292A2F',
+        'dark-surface-container-highest': '#34343A',
+        'dark-on-surface': '#E3E1E9',
+        'dark-surface-variant': '#444651',
+        'dark-on-surface-variant': '#C5C5D3',
+        'dark-outline': '#8F909D',
+        'dark-outline-variant': '#444651',
+        'dark-inverse-surface': '#E3E1E9',
+        'dark-inverse-on-surface': '#2F3036',
+        'dark-inverse-primary': '#4059AA',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Unified Top Navigation Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface block">Meridian Scholars</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Classes 9–12 Academy</span>
+          </div>
+        </div>
+
+        <nav aria-label="Unified app views" class="flex items-center gap-gutter-md sm:gap-gutter-lg">
+          <button type="button" data-view-target="hub" aria-current="page" class="nav-view-btn font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Study Hub</span>
+          </button>
+          <button type="button" data-view-target="config" class="nav-view-btn font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Test Config</span>
+          </button>
+          <button type="button" data-view-target="progress" class="nav-view-btn font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Generation Status</span>
+          </button>
+          <button type="button" data-view-target="player" class="nav-view-btn font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Test Player</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden sm:flex items-center gap-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">person</span>
+            <span id="header-student-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Aarav Sharma · Class 12</span>
+          </div>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: STUDY & TEST HUB -->
+    <div id="view-hub" class="view-panel flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-gutter-xl items-start">
+      <aside class="lg:sticky lg:top-24 flex flex-col gap-gutter-lg">
+        <!-- Class 9–12 Track Selector -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Academic Track</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Select class to switch syllabus</p>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm" role="group" aria-label="Class level selector">
+            <button type="button" data-class-btn="9" class="class-btn rounded-full px-gutter-md py-gutter-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Class 9</span>
+            </button>
+            <button type="button" data-class-btn="10" class="class-btn rounded-full px-gutter-md py-gutter-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Class 10</span>
+            </button>
+            <button type="button" data-class-btn="11" class="class-btn rounded-full px-gutter-md py-gutter-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Class 11</span>
+            </button>
+            <button type="button" data-class-btn="12" aria-pressed="true" class="class-btn rounded-full px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Class 12</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Subject Index -->
+        <section class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Subject Index</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Term II</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center justify-between rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">bolt</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Physics</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">88%</span>
+            </li>
+            <li class="flex items-center justify-between rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">science</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Chemistry</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">74%</span>
+            </li>
+            <li class="flex items-center justify-between rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">functions</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Mathematics</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">92%</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Quick Jump to Test Config -->
+        <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">tune</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Custom Test Paper</h2>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Build a custom mock paper up to 180 questions for CBSE, JEE, or NEET practice.
+          </p>
+          <div class="pt-gutter-xs">
+            <button type="button" data-jump-view="config" class="w-full inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Configure New Paper</span>
+            </button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="flex flex-col gap-gutter-xl min-w-0">
+        <!-- Workspace Header + Subject Tabs -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase block mb-gutter-xs">CBSE Board &amp; Competitive Track</span>
+              <h1 id="hub-track-heading" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+                Class 12 Study &amp; Test Hub
+              </h1>
+            </div>
+            <div class="flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">14-Day Practice Streak</span>
+            </div>
+          </div>
+
+          <div role="tablist" aria-label="Subject tracks" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant self-start">
+            <button role="tab" type="button" aria-selected="true" class="hub-subject-tab rounded-full px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">All Subjects</span>
+            </button>
+            <button role="tab" type="button" aria-selected="false" class="hub-subject-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Physics</span>
+            </button>
+            <button role="tab" type="button" aria-selected="false" class="hub-subject-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Chemistry</span>
+            </button>
+            <button role="tab" type="button" aria-selected="false" class="hub-subject-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Mathematics</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Announcements & Advance Notices Section -->
+        <section aria-label="Announcements and advance notices" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Announcements &amp; Advance Notices</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Upcoming schedule updates and prior notices for Classes 9–12</p>
+              </div>
+            </div>
+            <button type="button" id="ann-toggle-form-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant px-gutter-md py-gutter-xs hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Post Notice</span>
+            </button>
+          </header>
+
+          <!-- Collapsible New Announcement Form -->
+          <form id="ann-form" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr_200px] gap-gutter-sm">
+              <input type="text" id="ann-input-title" placeholder="Notice title (e.g., Class 12 Pre-Board Datesheet)" class="rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              <select id="ann-input-tag" class="rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                <option value="Exam Notice">Exam Notice</option>
+                <option value="Schedule Update">Schedule Update</option>
+                <option value="General Info">General Info</option>
+              </select>
+            </div>
+            <textarea id="ann-input-body" rows="2" placeholder="Write advance details for students and parents..." class="rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"></textarea>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button type="button" id="ann-cancel-btn" class="rounded-full px-gutter-md py-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface">Cancel</button>
+              <button type="submit" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-xs hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Publish Notice</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Notices List -->
+          <div id="ann-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm">
+            <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">Exam Notice</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">02 Jan</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Class 12 Pre-Board Physics Practical</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Lab batches B1 &amp; B2 report at 9:30 AM with completed practical files.</p>
+            </article>
+
+            <article class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">Schedule Update</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">28 Dec</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Evening Doubt Clinic Extended till 8 PM</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Extra revision slots open for Organic Chemistry &amp; Calculus this week.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Active Mock Test Card -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">In Progress</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">CODE: PHY-12-M04</span>
+              </div>
+              <h2 id="hub-active-mock-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+                Full-Syllabus Physics Mock #04
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                70 Questions · 90 Minutes · Electrostatics, Magnetism &amp; Optics
+              </p>
+            </div>
+            <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col items-start sm:items-end">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Time Remaining</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">54 min 10 sec</span>
+            </div>
+          </header>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Paused at Question 28 of 70</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">40%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden">
+              <div class="h-full w-2/5 rounded-full bg-light-primary"></div>
+            </div>
+          </div>
+
+          <footer class="flex flex-wrap items-center gap-gutter-md">
+            <button type="button" data-jump-view="config" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Configure New Test Paper</span>
+            </button>
+            <button type="button" data-jump-view="progress" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View Generation Status</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Two-Column Bento: Topic Mastery & Live Schedule -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Topic Mastery</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Chapters needing targeted revision</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">6 Flagged</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm flex-1">
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Organic Reaction Mechanisms</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Chemistry · 15-min drill ready</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container tabular-nums">64%</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Wave Optics &amp; Interference</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Physics · 12 numericals</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container tabular-nums">71%</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Definite Integrals</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mathematics · Mastery achieved</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container tabular-nums">92%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Live Batch Schedule</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Upcoming faculty sessions &amp; notes</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Batch B2</span>
+            </header>
+            <div class="flex flex-col gap-gutter-sm flex-1">
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Evening Doubt Clinic · Physics</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Prof. Ananya Nair · Today, 6:30 PM</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Aldehydes &amp; Ketones Workshop</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dr. Rajesh Kulkarni · Thu, 5:00 PM</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">arrow_forward</span>
+              </div>
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">CBSE Sample Paper Walkthrough</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Prof. Meera Iyer · Sat, 10:00 AM</p>
+                </div>
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">arrow_forward</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Test Scores Table -->
+        <section aria-label="Recent mock test scores" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Recent Test Scores</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Verified scores and batch percentiles</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Showing 4 recent tests</span>
+          </div>
+
+          <div class="w-full overflow-x-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Assessment</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Subject</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Date</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Score</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase">Percentile</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Calculus Unit Mock #03</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Mathematics</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">22 Dec</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">91 / 100</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container tabular-nums">96th</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Electrostatics &amp; Circuits</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Physics</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">18 Dec</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">84 / 100</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container tabular-nums">89th</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Organic Synthesis Drill</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Chemistry</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">14 Dec</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">74 / 100</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container tabular-nums">72nd</span></td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Term I Cumulative Board</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">All Subjects</span></td>
+                  <td class="px-gutter-lg py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">06 Dec</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">95 / 100</span></td>
+                  <td class="px-gutter-lg py-gutter-md text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container tabular-nums">98th</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- VIEW 2: TEST PAPER CONFIGURATION & QUESTION LIMITS -->
+    <main id="view-config" hidden class="view-panel flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary uppercase block mb-gutter-xs">Assessment Builder · Classes 9–12</span>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+            Test Paper Configuration &amp; Question Limits
+          </h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">rule</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">Max Cap: 180 Questions</span>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-gutter-xl items-start">
+        <div class="flex flex-col gap-gutter-lg min-w-0">
+          <!-- Track & Exam Pattern -->
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">1. Track &amp; Exam Pattern</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Choose a preset to load recommended question limits and marking rules.</p>
+              </div>
+              <span id="cfg-preset-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">CBSE Board</span>
+            </header>
+
+            <div role="tablist" aria-label="Exam pattern presets" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant self-start">
+              <button role="tab" type="button" data-preset="cbse" aria-selected="true" class="preset-tab rounded-full px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">CBSE Board (70 Q)</span>
+              </button>
+              <button role="tab" type="button" data-preset="jee" aria-selected="false" class="preset-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">JEE Main (90 Q)</span>
+              </button>
+              <button role="tab" type="button" data-preset="neet" aria-selected="false" class="preset-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">NEET Max (180 Q)</span>
+              </button>
+              <button role="tab" type="button" data-preset="chapter" aria-selected="false" class="preset-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Chapter Drill (30 Q)</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Section Limits -->
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">2. Question Count &amp; Section Limits</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Adjust questions per section. Maximum 180 total questions supported per paper.</p>
+              </div>
+              <span id="cfg-cap-pill" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface tabular-nums">70 / 180 Q</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Paper Capacity Used</span>
+                <span id="cfg-cap-status" data-design-text-token="label-sm" class="font-label text-label-sm text-success">Optimal load (fast browser rendering)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+                <div id="cfg-cap-bar" class="h-full rounded-full bg-light-primary" style="width: 39%;"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Section A · Multiple Choice (MCQ)</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">1 mark each · Auto-graded · Max 100 in section</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" data-sec="a" data-delta="-5" aria-label="Decrease Section A" class="step-btn w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="cfg-count-a" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-12 text-center tabular-nums">30</span>
+                  <button type="button" data-sec="a" data-delta="5" aria-label="Increase Section A" class="step-btn w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Section B · Assertion &amp; Case Study</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2 marks each · Passage-linked · Max 50 in section</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" data-sec="b" data-delta="-5" aria-label="Decrease Section B" class="step-btn w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="cfg-count-b" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-12 text-center tabular-nums">20</span>
+                  <button type="button" data-sec="b" data-delta="5" aria-label="Increase Section B" class="step-btn w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Section C · Numerical &amp; Short Answer</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2 marks each · Integer / formula entry · Max 40 in section</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" data-sec="c" data-delta="-5" aria-label="Decrease Section C" class="step-btn w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="cfg-count-c" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-12 text-center tabular-nums">20</span>
+                  <button type="button" data-sec="c" data-delta="5" aria-label="Increase Section C" class="step-btn w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sticky Paper Blueprint Summary -->
+        <aside class="lg:sticky lg:top-24">
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Paper Blueprint</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Live configuration summary</p>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary">Ready</span>
+            </header>
+
+            <dl class="flex flex-col gap-gutter-sm divide-y divide-light-outline-variant">
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Total Questions</dt>
+                <dd id="cfg-sum-q" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">70 / 180</dd>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Total Marks</dt>
+                <dd id="cfg-sum-marks" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">110 Marks</dd>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Suggested Duration</dt>
+                <dd id="cfg-sum-dur" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">90 min</dd>
+              </div>
+              <div class="flex items-center justify-between pt-gutter-sm">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Negative Marking</dt>
+                <dd id="cfg-sum-neg" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">None (0)</dd>
+              </div>
+            </dl>
+
+            <footer class="flex flex-col gap-gutter-sm">
+              <button type="button" id="cfg-generate-btn" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_turned_in</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Generate Test Paper</span>
+              </button>
+              <button type="button" data-jump-view="hub" class="w-full inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Study Hub</span>
+              </button>
+            </footer>
+          </article>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 3: TEST GENERATION PROGRESS -->
+    <main id="view-progress" hidden class="view-panel flex-1 max-w-[820px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <div>
+        <button type="button" data-jump-view="config" class="inline-flex items-center gap-gutter-xs text-light-primary hover:underline">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Test Paper Configuration</span>
+        </button>
+      </div>
+
+      <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="prg-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">Assembling Paper</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">CODE: PHY-12-M04</span>
+            </div>
+            <h1 id="prg-heading" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+              Generating Your Mock Test Paper
+            </h1>
+            <p id="prg-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Class 12 · Physics (CBSE Board Pattern) · 70 Questions
+            </p>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm flex flex-col items-start sm:items-end shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Completion</span>
+            <span id="prg-percent" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">68%</span>
+          </div>
+        </header>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span id="prg-substatus" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">48 of 70 questions assembled from verified bank</span>
+            <span id="prg-eta" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">~6 sec left</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+            <div id="prg-bar" class="h-full rounded-full bg-light-primary" style="width: 68%;"></div>
+          </div>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-sm" aria-label="Test generation steps">
+          <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. Validating syllabus &amp; 180-question cap</h2>
+                <p id="prg-step1-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">70 questions · 110 marks · Within safe browser limit</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success shrink-0">Done</span>
+          </li>
+
+          <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. Balancing difficulty &amp; section weights</h2>
+                <p id="prg-step2-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">30 MCQ · 20 Assertion-Reason · 20 Numericals</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success shrink-0">Done</span>
+          </li>
+
+          <li id="prg-step3-row" class="rounded-md bg-light-surface-container-lowest border border-light-primary p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div id="prg-step3-icon-wrap" class="w-8 h-8 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+                <span id="prg-step3-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">sync</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">3. Assembling question bank &amp; diagrams</h2>
+                <p id="prg-step3-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Indexing verified questions &amp; solutions</p>
+              </div>
+            </div>
+            <span id="prg-step3-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-warning shrink-0">Active</span>
+          </li>
+
+          <li class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div id="prg-step4-icon-wrap" class="w-8 h-8 rounded-full bg-light-surface-container text-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span id="prg-step4-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+              </div>
+              <div>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4. Packaging answer key &amp; timer</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Preparing printable PDF &amp; auto-save session</p>
+              </div>
+            </div>
+            <span id="prg-step4-badge" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Queued</span>
+          </li>
+        </ol>
+
+        <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs border-t border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="prg-complete-btn" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Preview Completed State</span>
+            </button>
+            <button type="button" data-jump-view="player" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Launch Test Player</span>
+            </button>
+            <button type="button" data-jump-view="hub" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Return to Study Hub</span>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    <!-- VIEW 4: INTERACTIVE MOCK TEST PLAYER -->
+    <main id="view-player" hidden class="view-panel flex-1 max-w-[1280px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Player Top Status Bar -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-primary">Class 12 · Physics</span>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Full-Syllabus Physics Mock #04</h1>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-xs rounded-full bg-warning-container text-on-warning-container px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+            <span id="ply-timer" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">54:10</span>
+          </div>
+          <button type="button" id="ply-submit-btn" class="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Submit Paper</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Result Banner (hidden until submitted) -->
+      <section id="ply-result-banner" hidden class="rounded-lg bg-success-container border border-light-outline-variant p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-success-container">Test Paper Submitted</h2>
+          <p id="ply-result-text" data-design-text-token="body-md" class="font-body text-body-md text-on-success-container">You answered 0 of 5 sample questions.</p>
+        </div>
+        <button type="button" data-jump-view="hub" class="inline-flex items-center justify-center rounded-full bg-light-surface-container-lowest text-light-primary px-gutter-lg py-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to Study Hub</span>
+        </button>
+      </section>
+
+      <!-- 2-Column Player Workspace: Question Card Left + Question Palette Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-gutter-xl items-start">
+
+        <!-- Left: Active Question Card -->
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="ply-q-num" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">Question 1 of 5</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant">Section A · MCQ (+1 / 0)</span>
+            </div>
+            <button type="button" id="ply-mark-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bookmark</span>
+              <span id="ply-mark-label" data-design-text-token="label-sm" class="font-label text-label-sm">Mark for Review</span>
+            </button>
+          </header>
+
+          <div>
+            <p id="ply-q-stem" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+              Two point charges +4 µC and -1 µC are separated by a distance of 30 cm in air. At what distance from the -1 µC charge on the line joining them is the electric potential zero?
+            </p>
+          </div>
+
+          <!-- Options List -->
+          <div id="ply-options" class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Answer options">
+            <!-- Populated by JS -->
+          </div>
+
+          <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+            <button type="button" id="ply-prev-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant px-gutter-lg py-gutter-sm hover:bg-light-surface-container-low">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Previous</span>
+            </button>
+
+            <button type="button" id="ply-next-btn" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Save &amp; Next</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Right: Question Palette -->
+        <aside class="lg:sticky lg:top-24 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Question Palette</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tap any number to jump directly</p>
+          </div>
+
+          <div id="ply-palette" class="grid grid-cols-5 gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-success inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Answered</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-warning inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Marked for Review</span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-light-surface-container border border-light-outline-variant inline-block"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Not Visited</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const MAX_CAP = 180;
+      const state = { a: 30, b: 20, c: 20, neg: 'None (0)', badge: 'CBSE Board', classLevel: '12' };
+      const presets = {
+        cbse: { a: 30, b: 20, c: 20, neg: 'None (0)', badge: 'CBSE Board' },
+        jee: { a: 60, b: 0, c: 30, neg: '+4 / -1', badge: 'JEE Main' },
+        neet: { a: 140, b: 40, c: 0, neg: '+4 / -1', badge: 'NEET Max' },
+        chapter: { a: 15, b: 10, c: 5, neg: 'None (0)', badge: 'Chapter Drill' }
+      };
+
+      function switchView(target) {
+        document.querySelectorAll('.view-panel').forEach(function (p) {
+          p.hidden = p.id !== 'view-' + target;
+        });
+        document.querySelectorAll('.nav-view-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-view-target') === target;
+          btn.setAttribute('aria-current', active ? 'page' : 'false');
+          btn.className = active
+            ? 'nav-view-btn font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-gutter-xs transition-colors duration-state-change'
+            : 'nav-view-btn font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs transition-colors duration-state-change';
+        });
+      }
+
+      document.querySelectorAll('[data-view-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchView(btn.getAttribute('data-view-target'));
+        });
+      });
+
+      document.querySelectorAll('[data-jump-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchView(btn.getAttribute('data-jump-view'));
+        });
+      });
+
+      function renderConfig() {
+        const total = state.a + state.b + state.c;
+        const marks = state.a * 1 + state.b * 2 + state.c * 2;
+        const mins = Math.max(30, Math.round(total * 1.25));
+        const pct = Math.min(100, Math.round((total / MAX_CAP) * 100));
+
+        document.getElementById('cfg-count-a').textContent = state.a;
+        document.getElementById('cfg-count-b').textContent = state.b;
+        document.getElementById('cfg-count-c').textContent = state.c;
+        document.getElementById('cfg-cap-pill').textContent = total + ' / ' + MAX_CAP + ' Q';
+        document.getElementById('cfg-cap-bar').style.width = pct + '%';
+        document.getElementById('cfg-sum-q').textContent = total + ' / ' + MAX_CAP;
+        document.getElementById('cfg-sum-marks').textContent = marks + ' Marks';
+        document.getElementById('cfg-sum-dur').textContent = mins + ' min';
+        document.getElementById('cfg-sum-neg').textContent = state.neg;
+        document.getElementById('cfg-preset-badge').textContent = state.badge;
+
+        const status = document.getElementById('cfg-cap-status');
+        if (total >= MAX_CAP) {
+          status.textContent = 'Maximum 180-question limit reached';
+          status.className = 'font-label text-label-sm text-warning';
+        } else {
+          status.textContent = 'Optimal load (fast browser rendering)';
+          status.className = 'font-label text-label-sm text-success';
+        }
+
+        document.getElementById('prg-subtitle').textContent = 'Class ' + state.classLevel + ' · ' + state.badge + ' · ' + total + ' Questions';
+        document.getElementById('prg-step1-desc').textContent = total + ' questions · ' + marks + ' marks · Within safe browser limit';
+        document.getElementById('prg-step2-desc').textContent = state.a + ' MCQ · ' + state.b + ' Assertion-Reason · ' + state.c + ' Numericals';
+      }
+
+      document.querySelectorAll('.class-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.classLevel = btn.getAttribute('data-class-btn');
+          document.querySelectorAll('.class-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'class-btn rounded-full px-gutter-md py-gutter-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'class-btn rounded-full px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          document.getElementById('hub-track-heading').textContent = 'Class ' + state.classLevel + ' Study & Test Hub';
+          document.getElementById('header-student-badge').textContent = 'Aarav Sharma · Class ' + state.classLevel;
+          renderConfig();
+        });
+      });
+
+      document.querySelectorAll('.hub-subject-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('.hub-subject-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'hub-subject-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'hub-subject-tab rounded-full px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          const label = tab.textContent.trim();
+          document.getElementById('hub-active-mock-title').textContent = label === 'All Subjects' ? 'Full-Syllabus Physics Mock #04' : label + ' Chapter Mock #04';
+        });
+      });
+
+      document.querySelectorAll('.preset-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const p = presets[tab.getAttribute('data-preset')];
+          if (!p) return;
+          state.a = p.a;
+          state.b = p.b;
+          state.c = p.c;
+          state.neg = p.neg;
+          state.badge = p.badge;
+          document.querySelectorAll('.preset-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'preset-tab rounded-full px-gutter-md py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'preset-tab rounded-full px-gutter-md py-gutter-xs bg-light-primary text-light-on-primary transition-colors duration-state-change';
+          renderConfig();
+        });
+      });
+
+      document.querySelectorAll('.step-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const sec = btn.getAttribute('data-sec');
+          const delta = parseInt(btn.getAttribute('data-delta'), 10);
+          const total = state.a + state.b + state.c;
+          if (state[sec] + delta < 0) return;
+          if (delta > 0 && total + delta > MAX_CAP) return;
+          state[sec] += delta;
+          renderConfig();
+        });
+      });
+
+      document.getElementById('cfg-generate-btn').addEventListener('click', function () {
+        renderConfig();
+        switchView('progress');
+      });
+
+      document.getElementById('prg-complete-btn').addEventListener('click', function () {
+        document.getElementById('prg-status-pill').textContent = 'Ready to Launch';
+        document.getElementById('prg-status-pill').className = 'font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container';
+        document.getElementById('prg-heading').textContent = 'Mock Test Paper Ready';
+        document.getElementById('prg-percent').textContent = '100%';
+        document.getElementById('prg-substatus').textContent = 'All questions assembled and answer key packaged';
+        document.getElementById('prg-eta').textContent = 'Complete';
+        document.getElementById('prg-bar').style.width = '100%';
+        document.getElementById('prg-step3-row').className = 'rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md';
+        document.getElementById('prg-step3-icon-wrap').className = 'w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0';
+        document.getElementById('prg-step3-icon').textContent = 'check';
+        document.getElementById('prg-step3-badge').textContent = 'Done';
+        document.getElementById('prg-step3-badge').className = 'font-label text-label-sm text-success shrink-0';
+        document.getElementById('prg-step4-icon-wrap').className = 'w-8 h-8 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0';
+        document.getElementById('prg-step4-icon').textContent = 'check';
+        document.getElementById('prg-step4-badge').textContent = 'Done';
+        document.getElementById('prg-step4-badge').className = 'font-label text-label-sm text-success shrink-0';
+        this.hidden = true;
+      });
+
+      const sampleQuestions = [
+        {
+          stem: 'Two point charges +4 µC and -1 µC are separated by a distance of 30 cm in air. At what distance from the -1 µC charge on the line joining them is the electric potential zero?',
+          options: ['6 cm between the charges', '10 cm outside near -1 µC', '15 cm at the midpoint', '24 cm between the charges']
+        },
+        {
+          stem: 'A parallel-plate capacitor with air between the plates has a capacitance of 8 pF. What will be the capacitance if the distance between the plates is halved and a dielectric of K = 6 is introduced?',
+          options: ['24 pF', '48 pF', '96 pF', '12 pF']
+        },
+        {
+          stem: 'In a Young’s double-slit experiment, the slit separation is 0.28 mm and the screen is placed 1.4 m away. If the distance between the central bright fringe and the fourth bright fringe is 1.2 cm, what is the wavelength of light used?',
+          options: ['600 nm', '520 nm', '480 nm', '650 nm']
+        },
+        {
+          stem: 'A circular coil of 20 turns and radius 10 cm carries a steady current of 5 A. What is the magnitude of the magnetic field at the center of the coil?',
+          options: ['6.28 × 10⁻⁴ T', '3.14 × 10⁻⁴ T', '1.26 × 10⁻³ T', '4.00 × 10⁻⁴ T']
+        },
+        {
+          stem: 'According to Lenz’s law, the polarity of induced emf is always such that it tends to produce a current which opposes the change in magnetic flux. This is a direct consequence of conservation of:',
+          options: ['Charge', 'Momentum', 'Energy', 'Angular momentum']
+        }
+      ];
+
+      let currentQ = 0;
+      const answers = [null, null, null, null, null];
+      const marked = [false, false, false, false, false];
+
+      function renderPlayer() {
+        const q = sampleQuestions[currentQ];
+        document.getElementById('ply-q-num').textContent = 'Question ' + (currentQ + 1) + ' of ' + sampleQuestions.length;
+        document.getElementById('ply-q-stem').textContent = q.stem;
+        document.getElementById('ply-mark-label').textContent = marked[currentQ] ? 'Marked' : 'Mark for Review';
+
+        const optionsWrap = document.getElementById('ply-options');
+        optionsWrap.innerHTML = '';
+        q.options.forEach(function (optText, idx) {
+          const isSelected = answers[currentQ] === idx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          btn.className = isSelected
+            ? 'w-full text-left rounded-md bg-light-surface-container border-2 border-light-primary px-gutter-lg py-gutter-md flex items-center gap-gutter-md transition-colors duration-state-change'
+            : 'w-full text-left rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-lg py-gutter-md flex items-center gap-gutter-md hover:bg-light-surface-container transition-colors duration-state-change';
+
+          const badge = document.createElement('span');
+          badge.className = isSelected
+            ? 'w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md flex items-center justify-center shrink-0'
+            : 'w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-mono text-mono-md flex items-center justify-center shrink-0';
+          badge.textContent = String.fromCharCode(65 + idx);
+
+          const label = document.createElement('span');
+          label.className = 'font-body text-body-md text-light-on-surface';
+          label.textContent = optText;
+
+          btn.appendChild(badge);
+          btn.appendChild(label);
+          btn.addEventListener('click', function () {
+            answers[currentQ] = idx;
+            renderPlayer();
+          });
+          optionsWrap.appendChild(btn);
+        });
+
+        const paletteWrap = document.getElementById('ply-palette');
+        paletteWrap.innerHTML = '';
+        sampleQuestions.forEach(function (_, idx) {
+          const pBtn = document.createElement('button');
+          pBtn.type = 'button';
+          pBtn.textContent = String(idx + 1);
+          let cls = 'h-10 rounded-DEFAULT font-mono text-mono-md tabular-nums border transition-colors duration-state-change ';
+          if (idx === currentQ) {
+            cls += 'ring-2 ring-light-primary ';
+          }
+          if (marked[idx]) {
+            cls += 'bg-warning-container text-on-warning-container border-warning';
+          } else if (answers[idx] !== null) {
+            cls += 'bg-success-container text-on-success-container border-success';
+          } else {
+            cls += 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant';
+          }
+          pBtn.className = cls;
+          pBtn.addEventListener('click', function () {
+            currentQ = idx;
+            renderPlayer();
+          });
+          paletteWrap.appendChild(pBtn);
+        });
+
+        document.getElementById('ply-prev-btn').disabled = currentQ === 0;
+      }
+
+      document.getElementById('ply-prev-btn').addEventListener('click', function () {
+        if (currentQ > 0) {
+          currentQ -= 1;
+          renderPlayer();
+        }
+      });
+
+      document.getElementById('ply-next-btn').addEventListener('click', function () {
+        if (currentQ < sampleQuestions.length - 1) {
+          currentQ += 1;
+          renderPlayer();
+        }
+      });
+
+      document.getElementById('ply-mark-btn').addEventListener('click', function () {
+        marked[currentQ] = !marked[currentQ];
+        renderPlayer();
+      });
+
+      document.getElementById('ply-submit-btn').addEventListener('click', function () {
+        const answeredCount = answers.filter(function (a) { return a !== null; }).length;
+        document.getElementById('ply-result-text').textContent = 'You answered ' + answeredCount + ' of ' + sampleQuestions.length + ' questions. Responses saved.';
+        document.getElementById('ply-result-banner').hidden = false;
+      });
+
+      const annToggleBtn = document.getElementById('ann-toggle-form-btn');
+      const annCancelBtn = document.getElementById('ann-cancel-btn');
+      const annForm = document.getElementById('ann-form');
+      const annList = document.getElementById('ann-list');
+
+      if (annToggleBtn && annForm) {
+        annToggleBtn.addEventListener('click', function () {
+          annForm.hidden = !annForm.hidden;
+        });
+      }
+      if (annCancelBtn && annForm) {
+        annCancelBtn.addEventListener('click', function () {
+          annForm.hidden = true;
+        });
+      }
+      if (annForm && annList) {
+        annForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const titleEl = document.getElementById('ann-input-title');
+          const tagEl = document.getElementById('ann-input-tag');
+          const bodyEl = document.getElementById('ann-input-body');
+          const title = titleEl.value.trim();
+          const body = bodyEl.value.trim();
+          if (!title || !body) return;
+
+          const card = document.createElement('article');
+          card.className = 'rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-xs';
+
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-gutter-sm';
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container';
+          tagSpan.textContent = tagEl.value;
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'font-mono text-mono-md text-light-on-surface-variant tabular-nums';
+          dateSpan.textContent = 'Just now';
+          topRow.appendChild(tagSpan);
+          topRow.appendChild(dateSpan);
+
+          const h3 = document.createElement('h3');
+          h3.className = 'font-title text-title-md text-light-on-surface';
+          h3.textContent = title;
+
+          const p = document.createElement('p');
+          p.className = 'font-body text-body-md text-light-on-surface-variant';
+          p.textContent = body;
+
+          card.appendChild(topRow);
+          card.appendChild(h3);
+          card.appendChild(p);
+
+          annList.prepend(card);
+          titleEl.value = '';
+          bodyEl.value = '';
+          annForm.hidden = true;
+        });
+      }
+
+      renderConfig();
+      renderPlayer();
+    })();
+  </script>
+
+
+</body></html>
