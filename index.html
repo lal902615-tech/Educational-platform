@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meridian Scholars — User Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#92D5A8',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#5D1800',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9DC',
+        'light-on-tertiary-container': '#571C26',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF4',
+        'light-on-background': '#191C19',
+        'light-surface': '#F8FAF4',
+        'light-surface-dim': '#D8DBD5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4EF',
+        'light-surface-container': '#ECEFE9',
+        'light-surface-container-high': '#E6E9E3',
+        'light-surface-container-highest': '#E1E3DE',
+        'light-on-surface': '#191C19',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#2E312E',
+        'light-inverse-on-surface': '#EFF2EC',
+        'light-inverse-primary': '#92D5A8'
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px'
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px'
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace']
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }]
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms'
+      }
+    }
+  }
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared App Shell Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-sm md:gap-gutter-lg">
+        <a href="../meridian-scholars/MeridianScholars.html" class="flex items-center gap-gutter-sm text-left">
+          <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block leading-tight">Meridian Scholars</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Classes 9–12 Academy</span>
+          </div>
+        </a>
+
+        <nav aria-label="Platform sections" class="hidden md:flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant">
+          <a href="../meridian-scholars/MeridianScholars.html" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Class 9–12 Portal</span>
+          </a>
+          <a href="../meridian-scholars/MeridianScholars.html#live" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Live Classroom</span>
+          </a>
+          <a href="../meridian-scholars/MeridianScholars.html#tests" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Objective Tests</span>
+          </a>
+          <a href="UserProfileSettings.html" aria-current="page" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change inline-flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg">Profile &amp; Settings</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+          <a href="UserProfileSettingsMobile.html" aria-label="Switch to Mobile View" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smartphone</span>
+            <span data-design-text-token="label-sm" class="hidden sm:inline">Mobile</span>
+          </a>
+          <button id="lang-toggle-btn" type="button" aria-label="Switch language between English and Hindi" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+            <span id="lang-toggle-label" data-design-text-token="label-sm">EN / हिं</span>
+          </button>
+          <a href="../meridian-scholars/MeridianScholars.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm sm:px-gutter-md py-gutter-xs min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline">Back to Portal</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Profile & Settings Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Registration PIN Verified</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">ID: #MS-2026-419</span>
+          </div>
+          <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Profile &amp; Settings</h1>
+          <p id="page-subtitle" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Manage your student identity, Class 9–12 academic track, notification preferences, and account security.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Session 2026–27</span>
+        </div>
+      </section>
+
+      <!-- Student Identity Summary Banner -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div id="avatar-initials" class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">
+            AV
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h2 id="summary-name" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Ananya Verma</h2>
+              <span id="summary-class-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-primary">
+                <span data-design-text-token="label-sm">Class 12 — Science &amp; Board Track</span>
+              </span>
+            </div>
+            <p id="summary-meta" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              ananya.verma@student.edu • +91 98765 43210
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant text-right">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant block">Enrolled Bundles</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">2 Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Settings Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Profile Form & Security -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Personal & Academic Details -->
+          <form id="profile-details-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">ACADEMIC PROFILE</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Personal &amp; Class Details</h2>
+              </div>
+              <span id="profile-save-badge" hidden class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Saved</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+                <input id="profile-name" type="text" required value="Ananya Verma" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Class section</span>
+                <select id="profile-class" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="9">Class 9 — Foundation Track</option>
+                  <option value="10">Class 10 — Board Exam Track</option>
+                  <option value="11">Class 11 — Senior Secondary Track</option>
+                  <option value="12" selected>Class 12 — Science &amp; Board Track</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Phone number</span>
+                <input id="profile-phone" type="tel" required value="+91 98765 43210" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+                <input id="profile-email" type="email" required value="ananya.verma@student.edu" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Preferred study language</span>
+              <select id="profile-lang" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="en" selected>English</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="bi">Bilingual (EN / हिं)</option>
+              </select>
+            </label>
+
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+              <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm min-h-10 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">Save Profile Changes</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Security & Access -->
+          <form id="security-form" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">ACCOUNT SECURITY</span>
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Password &amp; Registration PIN</h2>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container font-mono text-mono-sm text-light-on-surface">PIN: Verified</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Current password</span>
+                <input id="curr-password" type="password" required placeholder="••••••••" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">New password</span>
+                <input id="new-password" type="password" required minlength="6" placeholder="Min. 6 characters" class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <p id="security-save-msg" hidden class="font-label text-label-sm text-success">Password updated successfully.</p>
+
+            <div class="flex items-center justify-end pt-gutter-sm border-t border-light-outline-variant">
+              <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-10 rounded-sm border border-light-primary bg-light-surface-container-lowest text-light-primary font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_reset</span>
+                <span data-design-text-token="label-lg">Update Password</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right Column: Notifications, Enrolled Modules & Account Actions -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+          <!-- Notification Preferences -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="pb-gutter-sm border-b border-light-outline-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">PREFERENCES</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Notification Alerts</h2>
+            </div>
+
+            <div class="flex flex-col divide-y divide-light-outline-variant">
+              <label class="py-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Live Lecture Reminders</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Alert 15 minutes before screen-share starts</span>
+                </div>
+                <input type="checkbox" checked class="rounded-xs text-light-primary focus:ring-light-primary w-5 h-5">
+              </label>
+
+              <label class="py-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">AI Test Scorecards</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Send instant topic diagnostics after submission</span>
+                </div>
+                <input type="checkbox" checked class="rounded-xs text-light-primary focus:ring-light-primary w-5 h-5">
+              </label>
+
+              <label class="py-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Doubt Desk Replies</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Notify when a teacher answers your question</span>
+                </div>
+                <input type="checkbox" checked class="rounded-xs text-light-primary focus:ring-light-primary w-5 h-5">
+              </label>
+
+              <label class="py-gutter-sm flex items-center justify-between gap-gutter-md cursor-pointer">
+                <div>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Fee &amp; Bundle Receipts</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Email PDF invoices for unlocked courses</span>
+                </div>
+                <input type="checkbox" class="rounded-xs text-light-primary focus:ring-light-primary w-5 h-5">
+              </label>
+            </div>
+          </section>
+
+          <!-- Enrolled Track Summary -->
+          <section class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Unlocked Courses</h2>
+              <a href="../meridian-scholars/MeridianScholars.html" class="font-label text-label-md text-light-primary hover:underline">Manage Bundles</a>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Physics Complete + Optics</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">24 HD lectures • 6 objective papers</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Unlocked</span>
+              </div>
+
+              <div class="p-gutter-sm rounded-sm bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+                <div>
+                  <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface block">Foundation Diagnostic &amp; Demo</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Orientation &amp; sample AI test</span>
+                </div>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Unlocked</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Session & Destructive Actions -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error">SESSION &amp; ACCOUNT</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Device &amp; Account Controls</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <button id="sign-out-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span data-design-text-token="label-lg">Sign Out</span>
+              </button>
+
+              <button id="deactivate-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-error text-light-error font-label text-label-lg hover:bg-light-error-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_off</span>
+                <span data-design-text-token="label-lg">Deactivate Account</span>
+              </button>
+            </div>
+            <p id="account-action-msg" hidden class="font-label text-label-sm text-light-on-surface-variant"></p>
+          </section>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const classLabels = {
+        '9': 'Class 9 — Foundation Track',
+        '10': 'Class 10 — Board Exam Track',
+        '11': 'Class 11 — Senior Secondary Track',
+        '12': 'Class 12 — Science & Board Track'
+      };
+
+      const PROFILE_KEY = 'ms_student_profile_v1';
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+        if (saved && saved.name) {
+          document.getElementById('profile-name').value = saved.name;
+          document.getElementById('profile-class').value = saved.cls || '12';
+          document.getElementById('profile-phone').value = saved.phone || '';
+          document.getElementById('profile-email').value = saved.email || '';
+          document.getElementById('profile-lang').value = saved.lang || 'en';
+          updateSummary(saved.name, saved.cls || '12', saved.phone || '', saved.email || '');
+        }
+      } catch (err) {}
+
+      function updateSummary(name, cls, phone, email) {
+        const parts = String(name || 'AV').trim().split(/\s+/);
+        const initials = parts.length >= 2
+          ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+          : String(name || 'AV').slice(0, 2).toUpperCase();
+        document.getElementById('avatar-initials').textContent = initials;
+        document.getElementById('summary-name').textContent = name;
+        document.getElementById('summary-class-badge').querySelector('span').textContent = classLabels[cls] || ('Class ' + cls);
+        document.getElementById('summary-meta').textContent = email + ' • ' + phone;
+      }
+
+      document.getElementById('profile-details-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('profile-name').value.trim();
+        const cls = document.getElementById('profile-class').value;
+        const phone = document.getElementById('profile-phone').value.trim();
+        const email = document.getElementById('profile-email').value.trim();
+        const lang = document.getElementById('profile-lang').value;
+        updateSummary(name, cls, phone, email);
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, cls, phone, email, lang }));
+        } catch (err) {}
+        document.getElementById('profile-save-badge').hidden = false;
+      });
+
+      document.getElementById('security-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('curr-password').value = '';
+        document.getElementById('new-password').value = '';
+        document.getElementById('security-save-msg').hidden = false;
+      });
+
+      document.getElementById('sign-out-btn').addEventListener('click', () => {
+        const msg = document.getElementById('account-action-msg');
+        msg.textContent = 'Signed out of this browser session.';
+        msg.hidden = false;
+      });
+
+      document.getElementById('deactivate-btn').addEventListener('click', () => {
+        const msg = document.getElementById('account-action-msg');
+        msg.textContent = 'Deactivation request logged. Contact Owner Hub to restore access.';
+        msg.hidden = false;
+      });
+
+      let interfaceLanguage = 'en';
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        interfaceLanguage = interfaceLanguage === 'en' ? 'hi' : 'en';
+        const isHi = interfaceLanguage === 'hi';
+        document.getElementById('lang-toggle-label').textContent = isHi ? 'हिं / EN' : 'EN / हिं';
+        document.getElementById('page-title').textContent = isHi ? 'प्रोफ़ाइल और सेटिंग्स' : 'Profile & Settings';
+        document.getElementById('page-subtitle').textContent = isHi
+          ? 'अपनी छात्र पहचान, कक्षा 9–12 ट्रैक, सूचना प्राथमिकताएं और खाता सुरक्षा प्रबंधित करें।'
+          : 'Manage your student identity, Class 9–12 academic track, notification preferences, and account security.';
+      });
+    })();
+  </script>
+
+
+</body></html>
