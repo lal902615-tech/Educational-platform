@@ -1,9 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://educational-platform-1-p2a8.onrender.com/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>https://educational-platform-p6ds.onrender.com/</loc>
+<lastmod>2026-12-29T11:58:47+00:00</lastmod>
+<priority>1.0000</priority>
+</url>
 </urlset>
