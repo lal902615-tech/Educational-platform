@@ -2374,20 +2374,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const selectedClass = document.getElementById('reg-class-select').value;
         const phone = document.getElementById('reg-phone-input').value.trim();
         const email = document.getElementById('reg-email-input').value.trim();
-        const studentCode = String(Math.floor(100 + Math.random() * 900));
-        const studentId = '#MS-2026-' + studentCode;
-
         const students = getRegisteredStudents();
-        students.unshift({
+        const existingCodes = new Set(students.map((s) => String(s && s.id || '').toLowerCase()));
+        let studentId = '';
+        for (let attempt = 0; attempt < 20; attempt++) {
+          const studentCode = String(Math.floor(100 + Math.random() * 900));
+          const candidate = '#MS-2026-' + studentCode;
+          if (!existingCodes.has(candidate.toLowerCase())) {
+            studentId = candidate;
+            break;
+          }
+        }
+        if (!studentId) {
+          studentId = '#MS-2026-' + String(Date.now()).slice(-4);
+        }
+
+        const newStudent = {
           id: studentId,
           name: name,
           cls: selectedClass,
           phone: phone,
           email: email,
           registeredAt: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
-        });
+        };
+        students.unshift(newStudent);
         saveRegisteredStudents(students);
         renderRegisteredStudents();
+
+        if (window._msSupabaseClient) {
+          window._msSupabaseClient.from('students').insert([{
+            student_code: newStudent.id,
+            name: newStudent.name,
+            cls: String(newStudent.cls),
+            phone: newStudent.phone,
+            email: newStudent.email,
+            registered_at: newStudent.registeredAt
+          }]).then(({ error }) => {
+            if (error) console.warn('Supabase student insert error:', error.message);
+          }).catch(() => {});
+        }
 
         const newProfile = {
           id: studentId,
@@ -4687,13 +4712,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           return String(val || '').trim().replace(/^#+/, '').toLowerCase();
         }
 
+        function cleanStudentIdAlpha(val) {
+          return String(val || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        function studentIdMatches(storedId, enteredId) {
+          const normStored = normalizeStudentId(storedId);
+          const normEntered = normalizeStudentId(enteredId);
+          if (!normStored || !normEntered) return false;
+          if (normStored === normEntered) return true;
+          const alphaStored = cleanStudentIdAlpha(storedId);
+          const alphaEntered = cleanStudentIdAlpha(enteredId);
+          if (alphaStored && alphaEntered && alphaStored === alphaEntered) return true;
+          return false;
+        }
+
         function findMatchingStudent(list, chosenId, enteredPhone) {
-          const normalizedId = normalizeStudentId(chosenId);
+          if (!chosenId || !enteredPhone || enteredPhone.length < 6) return null;
           return (list || []).find((st) => {
-            const stId = normalizeStudentId(st && st.id);
             const stPhone = normalizePhoneDigits(st && st.phone);
-            return stId && stId === normalizedId && stPhone.length >= 6 && stPhone === enteredPhone;
-          });
+            return st && studentIdMatches(st.id, chosenId) && stPhone.length >= 6 && stPhone === enteredPhone;
+          }) || null;
         }
 
         function openProfileIdGate() {
@@ -4747,11 +4786,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           gateFormEl.addEventListener('submit', async (e) => {
             e.preventDefault();
             const errEl = document.getElementById('profile-id-error');
+            if (errEl) errEl.hidden = true;
             const chosenId = (idManualEl ? idManualEl.value : '').trim();
             const enteredPhone = normalizePhoneDigits(phoneVerifyEl ? phoneVerifyEl.value : '');
-            if (!chosenId || !enteredPhone) {
+            if (!chosenId || enteredPhone.length < 6) {
               if (errEl) {
-                errEl.textContent = 'Please enter both your Student ID and registered phone number.';
+                errEl.textContent = 'Please enter a valid Student ID and your registered phone number.';
                 errEl.hidden = false;
               }
               return;
@@ -4759,18 +4799,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             const regList = typeof getRegisteredStudents === 'function' ? getRegisteredStudents() : [];
             let match = findMatchingStudent(regList, chosenId, enteredPhone);
+            let supabaseError = null;
 
             // Fallback: check Supabase directly if not found in localStorage yet
             if (!match && window._msSupabaseClient) {
-              if (gateOpenBtn) {
-                gateOpenBtn.disabled = true;
-              }
+              const btnLabel = gateOpenBtn ? gateOpenBtn.querySelector('span') : null;
+              const origLabel = btnLabel ? btnLabel.textContent : 'Open Profile';
+              if (gateOpenBtn) gateOpenBtn.disabled = true;
+              if (btnLabel) btnLabel.textContent = 'Verifying...';
               try {
                 const { data, error } = await window._msSupabaseClient
                   .from('students')
                   .select('*')
-                  .order('created_at', { ascending: false });
-                if (!error && Array.isArray(data) && data.length > 0) {
+                  .order('created_at', { ascending: false })
+                  .limit(500);
+                if (error) {
+                  supabaseError = error;
+                } else if (Array.isArray(data) && data.length > 0) {
                   const mapped = data.map((row) => ({
                     id: row.student_code,
                     name: row.name,
@@ -4790,20 +4835,30 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                   match = findMatchingStudent(mapped, chosenId, enteredPhone);
                 }
               } catch (err) {
+                supabaseError = err;
                 console.warn('Supabase student login lookup failed:', err);
               } finally {
-                if (gateOpenBtn) {
-                  gateOpenBtn.disabled = false;
-                }
+                if (gateOpenBtn) gateOpenBtn.disabled = false;
+                if (btnLabel) btnLabel.textContent = origLabel;
               }
             }
 
             if (!match) {
               if (errEl) {
-                errEl.textContent = 'Student ID or registered phone number did not match. Please check and try again.';
+                errEl.textContent = supabaseError
+                  ? 'Unable to verify with the database right now. Please check your internet connection and try again.'
+                  : 'Student ID or registered phone number did not match. Please check and try again.';
                 errEl.hidden = false;
               }
               return;
+            }
+            if (typeof window.updateCurrentVisitor === 'function') {
+              window.updateCurrentVisitor({
+                visitorType: 'Registered',
+                studentId: match.id,
+                studentName: match.name,
+                selectedClass: match.cls || '12'
+              });
             }
             openProfileForStudent(match);
           });
@@ -4994,30 +5049,49 @@ drop policy if exists "Owner delete login_support" on public.login_support; crea
         }
         if (setupMsg) setupMsg.textContent = 'Supabase database is active with Role-Based Auth & syncing all 11 tables across mobile and desktop.';
 
-        // A. Sync Registered Students (merge safely — never wipe local students)
-        sb.from('students')
-          .select('*')
-          .order('created_at', { ascending: false })
-          .then(({ data, error }) => {
-            if (error || !Array.isArray(data) || data.length === 0) return;
-            const mapped = data.map((row) => ({
-              id: row.student_code,
-              name: row.name,
-              cls: row.cls,
-              phone: row.phone,
-              email: row.email,
-              registeredAt: row.registered_at
-            }));
-            const localList = getRegisteredStudents();
-            const seenIds = new Set(mapped.map((s) => String(s.id || '').toLowerCase()));
-            const localOnly = localList.filter((s) => !seenIds.has(String(s.id || '').toLowerCase()));
-            const merged = mapped.concat(localOnly);
-            saveRegisteredStudents(merged);
-            renderRegisteredStudents();
-            if (typeof window.refreshStudentProfile === 'function') {
-              window.refreshStudentProfile();
-            }
-          });
+        // A. Sync Registered Students (2-way merge + backfill localOnly students to Supabase)
+        function syncStudentsWithSupabase() {
+          sb.from('students')
+            .select('*')
+            .order('created_at', { ascending: false })
+            .limit(500)
+            .then(({ data, error }) => {
+              if (error || !Array.isArray(data)) return;
+              const mapped = data.map((row) => ({
+                id: row.student_code,
+                name: row.name,
+                cls: row.cls,
+                phone: row.phone,
+                email: row.email,
+                registeredAt: row.registered_at
+              }));
+              const localList = getRegisteredStudents();
+              const seenIds = new Set(mapped.map((s) => String(s.id || '').trim().toLowerCase()));
+              const localOnly = localList.filter((s) => s && s.id && s.name && !seenIds.has(String(s.id).trim().toLowerCase()));
+
+              if (localOnly.length > 0) {
+                const rowsToPush = localOnly.map((s) => ({
+                  student_code: String(s.id),
+                  name: String(s.name),
+                  cls: String(s.cls || '12'),
+                  phone: String(s.phone || ''),
+                  email: String(s.email || ''),
+                  registered_at: String(s.registeredAt || '')
+                }));
+                sb.from('students').insert(rowsToPush).then(({ error: pushErr }) => {
+                  if (pushErr) console.warn('Supabase old-students backfill error:', pushErr.message);
+                }).catch(() => {});
+              }
+
+              const merged = mapped.concat(localOnly);
+              saveRegisteredStudents(merged);
+              renderRegisteredStudents();
+              if (typeof window.refreshStudentProfile === 'function') {
+                window.refreshStudentProfile();
+              }
+            });
+        }
+        syncStudentsWithSupabase();
 
         // A2. Sync Persistent Visitors (upsert current visitor — guest or registered — & merge safely)
         if (window.currentVisitorRecord && window.currentVisitorRecord.visitorId) {
@@ -5064,26 +5138,6 @@ drop policy if exists "Owner delete login_support" on public.login_support; crea
               window.renderVisitorLogs();
             }
           });
-
-        const regFormEl = document.getElementById('register-form');
-        if (regFormEl) {
-          regFormEl.addEventListener('submit', () => {
-            setTimeout(() => {
-              const latest = getRegisteredStudents()[0];
-              if (!latest) return;
-              sb.from('students').insert([{
-                student_code: latest.id,
-                name: latest.name,
-                cls: String(latest.cls),
-                phone: latest.phone,
-                email: latest.email,
-                registered_at: latest.registeredAt
-              }]).then(({ error }) => {
-                if (error) console.warn('Supabase student insert error:', error.message);
-              });
-            }, 50);
-          });
-        }
 
         // B. Sync Ask Any Question (Doubts)
         const qaFeed = document.getElementById('qa-feed');
@@ -5367,6 +5421,7 @@ drop policy if exists "Owner delete login_support" on public.login_support; crea
           const now = Date.now();
           if (now - lastCrossDeviceSync < 15000) return;
           lastCrossDeviceSync = now;
+          syncStudentsWithSupabase();
           syncLoginSupportFromSb();
           sb.from('study_materials').select('*').order('created_at', { ascending: false }).then(({ data, error }) => {
             if (error || !Array.isArray(data)) return;
@@ -6152,11 +6207,21 @@ drop policy if exists "Owner delete login_support" on public.login_support; crea
         }
         window.renderOwnerLoginSupportDashboard = renderOwnerSupportDashboard;
 
+        function phoneMatchesQuery(storedPhone, queryDigits) {
+          if (!queryDigits || queryDigits.length < 6) return false;
+          const stDigits = digitsOnly(storedPhone);
+          if (!stDigits) return false;
+          if (queryDigits.length >= 10 && stDigits.length >= 10) {
+            return stDigits.slice(-10) === queryDigits.slice(-10);
+          }
+          return stDigits.includes(queryDigits);
+        }
+
         // Owner quick lookup
         const ownerLookupInput = document.getElementById('owner-login-lookup-input');
         const ownerLookupResults = document.getElementById('owner-login-lookup-results');
         if (ownerLookupInput && ownerLookupResults) {
-          ownerLookupInput.addEventListener('input', () => {
+          ownerLookupInput.addEventListener('input', async () => {
             const q = ownerLookupInput.value.trim().toLowerCase();
             ownerLookupResults.innerHTML = '';
             if (!q) {
@@ -6164,12 +6229,23 @@ drop policy if exists "Owner delete login_support" on public.login_support; crea
               return;
             }
             const qDigits = digitsOnly(q);
-            const matches = getAllStudentsSafe().filter((s) => {
+            const filterFn = (list) => (list || []).filter((s) => {
               const nameMatch = String(s.name || '').toLowerCase().includes(q);
               const idMatch = String(s.id || '').toLowerCase().includes(q);
-              const phoneMatch = qDigits && digitsOnly(s.phone).includes(qDigits);
+              const phoneMatch = qDigits && phoneMatchesQuery(s.phone, qDigits);
               return nameMatch || idMatch || phoneMatch;
             }).slice(0, 6);
+
+            let matches = filterFn(getAllStudentsSafe());
+            if (matches.length === 0 && window._msSupabaseClient) {
+              try {
+                const { data } = await window._msSupabaseClient.from('students').select('*').order('created_at', { ascending: false }).limit(500);
+                if (Array.isArray(data)) {
+                  const mapped = data.map((r) => ({ id: r.student_code, name: r.name, cls: r.cls, phone: r.phone, email: r.email }));
+                  matches = filterFn(mapped);
+                }
+              } catch (err) {}
+            }
 
             ownerLookupResults.hidden = false;
             if (matches.length === 0) {
@@ -6214,41 +6290,68 @@ drop policy if exists "Owner delete login_support" on public.login_support; crea
         const lookupBtn = document.getElementById('support-lookup-btn');
         const lookupInput = document.getElementById('support-lookup-input');
         const lookupResult = document.getElementById('support-lookup-result');
-        if (lookupBtn && lookupInput && lookupResult) {
-          lookupBtn.addEventListener('click', async () => {
-            const raw = lookupInput.value.trim();
-            if (!raw) return;
-            const rawLower = raw.toLowerCase();
-            const rawDigits = digitsOnly(raw);
-            let match = getAllStudentsSafe().find((s) => {
-              const emailMatch = String(s.email || '').trim().toLowerCase() === rawLower;
-              const phoneMatch = rawDigits.length >= 6 && digitsOnly(s.phone).endsWith(rawDigits.slice(-10));
-              return emailMatch || phoneMatch;
-            });
-
-            if (!match && window._msSupabaseClient) {
-              try {
-                const { data } = await window._msSupabaseClient.from('students').select('*').limit(50);
-                if (Array.isArray(data)) {
-                  const row = data.find((r) => {
-                    const emailMatch = String(r.email || '').trim().toLowerCase() === rawLower;
-                    const phoneMatch = rawDigits.length >= 6 && digitsOnly(r.phone).endsWith(rawDigits.slice(-10));
-                    return emailMatch || phoneMatch;
-                  });
-                  if (row) match = { id: row.student_code, name: row.name };
-                }
-              } catch (err) {}
-            }
-
+        async function runStudentIdLookup() {
+          if (!lookupInput || !lookupResult) return;
+          const raw = lookupInput.value.trim();
+          if (!raw) {
             lookupResult.hidden = false;
-            if (match) {
-              lookupResult.className = 'font-label text-label-sm text-success';
-              lookupResult.textContent = `Found account for ${match.name}: Your Student ID is ${match.id} (auto-filled above).`;
-              const manualIdInput = document.getElementById('profile-id-manual');
-              if (manualIdInput) manualIdInput.value = match.id;
-            } else {
-              lookupResult.className = 'font-label text-label-sm text-light-error';
-              lookupResult.textContent = 'No registered student matched that phone or email. Send a support request below.';
+            lookupResult.className = 'font-label text-label-sm text-light-error';
+            lookupResult.textContent = 'Please enter your registered mobile number or email.';
+            return;
+          }
+          const rawLower = raw.toLowerCase();
+          const rawDigits = digitsOnly(raw);
+          let match = getAllStudentsSafe().find((s) => {
+            const emailMatch = String(s.email || '').trim().toLowerCase() === rawLower;
+            const phoneMatch = phoneMatchesQuery(s.phone, rawDigits);
+            return emailMatch || phoneMatch;
+          });
+
+          if (!match && window._msSupabaseClient) {
+            if (lookupBtn) {
+              lookupBtn.disabled = true;
+              lookupBtn.textContent = 'Searching...';
+            }
+            try {
+              const { data } = await window._msSupabaseClient
+                .from('students')
+                .select('*')
+                .order('created_at', { ascending: false })
+                .limit(500);
+              if (Array.isArray(data)) {
+                const row = data.find((r) => {
+                  const emailMatch = String(r.email || '').trim().toLowerCase() === rawLower;
+                  const phoneMatch = phoneMatchesQuery(r.phone, rawDigits);
+                  return emailMatch || phoneMatch;
+                });
+                if (row) match = { id: row.student_code, name: row.name, phone: row.phone };
+              }
+            } catch (err) {}
+            if (lookupBtn) {
+              lookupBtn.disabled = false;
+              lookupBtn.textContent = 'Find My ID';
+            }
+          }
+
+          lookupResult.hidden = false;
+          if (match) {
+            lookupResult.className = 'font-label text-label-sm text-success';
+            lookupResult.textContent = `Found account for ${match.name}: Your Student ID is ${match.id} (auto-filled above).`;
+            const manualIdInput = document.getElementById('profile-id-manual');
+            const phoneVerifyInput = document.getElementById('profile-phone-verify');
+            if (manualIdInput) manualIdInput.value = match.id;
+            if (phoneVerifyInput && match.phone) phoneVerifyInput.value = match.phone;
+          } else {
+            lookupResult.className = 'font-label text-label-sm text-light-error';
+            lookupResult.textContent = 'No registered student matched that phone or email. Send a support request below.';
+          }
+        }
+        if (lookupBtn && lookupInput && lookupResult) {
+          lookupBtn.addEventListener('click', runStudentIdLookup);
+          lookupInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              runStudentIdLookup();
             }
           });
         }
