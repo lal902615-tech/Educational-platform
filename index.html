@@ -2247,9 +2247,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
       }
 
+      function normalizeStudentPhone10(val) {
+        const d = String(val || '').replace(/\D/g, '');
+        return d.length > 10 ? d.slice(-10) : d;
+      }
+
+      function dedupeStudentsList(list) {
+        const seenIds = new Set();
+        const seenPhones = new Set();
+        const result = [];
+        (Array.isArray(list) ? list : []).forEach((s) => {
+          if (!s || !s.id || !s.name) return;
+          const idKey = String(s.id).trim().toLowerCase();
+          const phKey = normalizeStudentPhone10(s.phone);
+          if (seenIds.has(idKey)) return;
+          if (phKey.length >= 10 && seenPhones.has(phKey)) return;
+          seenIds.add(idKey);
+          if (phKey.length >= 10) seenPhones.add(phKey);
+          result.push(s);
+        });
+        return result;
+      }
+
       function saveRegisteredStudents(list) {
         try {
-          localStorage.setItem(STUDENTS_STORAGE_KEY, JSON.stringify(list));
+          localStorage.setItem(STUDENTS_STORAGE_KEY, JSON.stringify(dedupeStudentsList(list)));
         } catch (err) {}
       }
 
@@ -2320,6 +2342,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             const updated = getRegisteredStudents().filter((item) => item.id !== st.id);
             saveRegisteredStudents(updated);
             renderRegisteredStudents();
+            if (window._msSupabaseClient && st && st.id) {
+              window._msSupabaseClient.from('students').delete().eq('student_code', st.id).then(() => {}).catch(() => {});
+            }
           });
           tdAction.appendChild(rmBtn);
 
@@ -2357,13 +2382,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('open-register-btn-2').addEventListener('click', openReg);
       document.getElementById('close-register-btn').addEventListener('click', closeReg);
       document.getElementById('cancel-register-btn').addEventListener('click', closeReg);
-      document.getElementById('register-form').addEventListener('submit', (e) => {
+      document.getElementById('register-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const pinErr = document.getElementById('reg-pin-error');
         const successMsg = document.getElementById('reg-success-msg');
         if (isStudentRegPinRequired()) {
           const enteredPin = document.getElementById('reg-pin-input').value.trim();
           if (enteredPin !== getStudentRegPin()) {
+            pinErr.textContent = 'Incorrect registration PIN. Contact the academy owner for access.';
             pinErr.hidden = false;
             successMsg.hidden = true;
             return;
@@ -2374,7 +2400,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const selectedClass = document.getElementById('reg-class-select').value;
         const phone = document.getElementById('reg-phone-input').value.trim();
         const email = document.getElementById('reg-email-input').value.trim();
-        const students = getRegisteredStudents();
+        const phone10 = normalizeStudentPhone10(phone);
+        const emailLow = email.toLowerCase();
+
+        let students = getRegisteredStudents();
+        let duplicate = students.find((s) => {
+          if (!s) return false;
+          const sPh = normalizeStudentPhone10(s.phone);
+          const sEm = String(s.email || '').trim().toLowerCase();
+          return (phone10.length >= 10 && sPh === phone10) || (emailLow && sEm === emailLow);
+        });
+
+        if (!duplicate && window._msSupabaseClient) {
+          try {
+            const { data } = await window._msSupabaseClient
+              .from('students')
+              .select('student_code,name,cls,phone,email,registered_at')
+              .limit(1000);
+            if (Array.isArray(data)) {
+              const foundRow = data.find((r) => {
+                const rPh = normalizeStudentPhone10(r.phone);
+                const rEm = String(r.email || '').trim().toLowerCase();
+                return (phone10.length >= 10 && rPh === phone10) || (emailLow && rEm === emailLow);
+              });
+              if (foundRow) {
+                duplicate = {
+                  id: foundRow.student_code,
+                  name: foundRow.name,
+                  cls: foundRow.cls,
+                  phone: foundRow.phone,
+                  email: foundRow.email,
+                  registeredAt: foundRow.registered_at
+                };
+              }
+            }
+          } catch (err) {}
+        }
+
+        if (duplicate) {
+          pinErr.textContent = 'This phone number or email is already registered (' + duplicate.name + ' • ID: ' + duplicate.id + '). Please use Verify Your Student ID to log in.';
+          pinErr.hidden = false;
+          successMsg.hidden = true;
+          return;
+        }
+
         const existingCodes = new Set(students.map((s) => String(s && s.id || '').toLowerCase()));
         let studentId = '';
         for (let attempt = 0; attempt < 20; attempt++) {
@@ -4899,6 +4968,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             try {
               localStorage.setItem(PROFILE_KEY, JSON.stringify({ id: activeStudentId, name, cls, phone, email, lang }));
             } catch (err) {}
+            if (typeof getRegisteredStudents === 'function' && typeof saveRegisteredStudents === 'function') {
+              const all = getRegisteredStudents();
+              const idx = all.findIndex((s) => s && normalizeStudentId(s.id) === normalizeStudentId(activeStudentId));
+              if (idx >= 0) {
+                all[idx] = { ...all[idx], name, cls: String(cls), phone, email };
+                saveRegisteredStudents(all);
+                if (typeof renderRegisteredStudents === 'function') renderRegisteredStudents();
+              }
+            }
+            if (window._msSupabaseClient && activeStudentId) {
+              window._msSupabaseClient.from('students')
+                .update({ name, cls: String(cls), phone, email })
+                .eq('student_code', activeStudentId)
+                .then(({ error }) => {
+                  if (error) console.warn('Supabase student profile update error:', error.message);
+                }).catch(() => {});
+            }
             document.getElementById('profile-save-badge').hidden = false;
           });
         }
@@ -4975,6 +5061,7 @@ drop policy if exists "Read own or owner roles" on public.user_roles; create pol
 drop policy if exists "Claim first owner role" on public.user_roles; create policy "Claim first owner role" on public.user_roles for insert with check (auth.uid() = user_id and (role = 'student' or not exists (select 1 from public.user_roles where role = 'owner')));
 drop policy if exists "Public read students" on public.students; create policy "Public read students" on public.students for select using (true);
 drop policy if exists "Public insert students" on public.students; create policy "Public insert students" on public.students for insert with check (true);
+drop policy if exists "Public update students" on public.students; create policy "Public update students" on public.students for update using (true);
 drop policy if exists "Owner delete students" on public.students; create policy "Owner delete students" on public.students for delete using (public.is_owner());
 drop policy if exists "Public read doubts" on public.doubts; create policy "Public read doubts" on public.doubts for select using (true);
 drop policy if exists "Public insert doubts" on public.doubts; create policy "Public insert doubts" on public.doubts for insert with check (true);
@@ -5062,7 +5149,7 @@ grant select, insert, update, delete on all tables in schema public to anon, aut
           sb.from('students')
             .select('*')
             .order('created_at', { ascending: false })
-            .limit(500)
+            .limit(1000)
             .then(({ data, error }) => {
               if (error || !Array.isArray(data)) return;
               const mapped = data.map((row) => ({
@@ -5075,7 +5162,15 @@ grant select, insert, update, delete on all tables in schema public to anon, aut
               }));
               const localList = getRegisteredStudents();
               const seenIds = new Set(mapped.map((s) => String(s.id || '').trim().toLowerCase()));
-              const localOnly = localList.filter((s) => s && s.id && s.name && !seenIds.has(String(s.id).trim().toLowerCase()));
+              const seenPhones = new Set(mapped.map((s) => normalizeStudentPhone10(s.phone)).filter((p) => p.length >= 10));
+              const localOnly = localList.filter((s) => {
+                if (!s || !s.id || !s.name) return false;
+                const idKey = String(s.id).trim().toLowerCase();
+                const phKey = normalizeStudentPhone10(s.phone);
+                if (seenIds.has(idKey)) return false;
+                if (phKey.length >= 10 && seenPhones.has(phKey)) return false;
+                return true;
+              });
 
               if (localOnly.length > 0) {
                 const rowsToPush = localOnly.map((s) => ({
@@ -5094,6 +5189,15 @@ grant select, insert, update, delete on all tables in schema public to anon, aut
               const merged = mapped.concat(localOnly);
               saveRegisteredStudents(merged);
               renderRegisteredStudents();
+              try {
+                const savedProfile = JSON.parse(localStorage.getItem('ms_student_profile_v1') || 'null');
+                if (savedProfile && savedProfile.id) {
+                  const fresh = merged.find((s) => s && String(s.id || '').trim().toLowerCase() === String(savedProfile.id).trim().toLowerCase());
+                  if (fresh) {
+                    localStorage.setItem('ms_student_profile_v1', JSON.stringify({ ...savedProfile, ...fresh }));
+                  }
+                }
+              } catch (err) {}
               if (typeof window.refreshStudentProfile === 'function') {
                 window.refreshStudentProfile();
               }
