@@ -453,7 +453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
     </main>
 
-    <!-- VIEW 2: LIVE CLASSROOM -->
+    <!-- VIEW 2: LIVE CLASSROOM (STUDENT VIEW) -->
     <main id="view-live" hidden class="view-panel flex-1 max-w-7xl w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
         <div class="flex flex-col gap-gutter-xs">
@@ -467,10 +467,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h1 id="live-class-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Live Classroom</h1>
         </div>
         <div class="flex flex-wrap items-center gap-gutter-sm">
-          <button id="toggle-live-session-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
-            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
-            <span data-design-text-token="label-lg">Go Live Now</span>
-          </button>
           <button type="button" data-nav-view="portal" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container w-fit">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
             <span data-design-text-token="label-lg">Back to Portal</span>
@@ -479,43 +475,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-        <!-- Screen Share & Camera Stage -->
+        <!-- Student Live Stage (Read-Only) -->
         <section class="lg:col-span-8 bg-light-inverse-surface text-light-inverse-on-surface rounded p-gutter-xl flex flex-col justify-between gap-gutter-lg min-h-96 border border-light-outline-variant">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <span id="live-host-status" data-design-text-token="label-md" class="font-label text-label-md text-light-inverse-primary">Classroom Offline • Click &#34;Go Live Now&#34;, Camera, or Share Screen to start</span>
+            <span id="live-host-status" data-design-text-token="label-md" class="font-label text-label-md text-light-inverse-primary">Classroom Offline • Waiting for teacher to start the live session from Owner Hub</span>
             <span id="live-share-status" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-inverse-on-surface tabular-nums">00:00:00</span>
           </div>
 
           <div id="live-board-notes" class="border border-light-outline rounded-sm p-gutter-lg flex flex-col gap-gutter-sm">
             <span class="font-label text-label-sm text-light-inverse-primary">LIVE BOARD</span>
             <p id="live-board-empty" data-design-text-token="body-md" class="font-body text-body-md text-light-inverse-on-surface">
-              No live stream active yet. Start your camera, microphone, or screen share below to broadcast live.
+              No live class active right now. Only your teacher can start a live class from Owner Hub.
             </p>
-            <div id="live-whiteboard-wrap" hidden class="flex flex-col gap-gutter-xs pt-gutter-xs">
-              <textarea id="live-whiteboard-input" rows="5" placeholder="Write live lecture notes, formulas, or explanations here..." class="w-full rounded-sm border border-light-outline bg-black/30 px-gutter-md py-gutter-sm font-mono text-mono-md text-light-inverse-on-surface placeholder:text-light-outline focus:border-light-inverse-primary focus:outline-none"></textarea>
+            <div id="student-live-board-wrap" hidden class="p-gutter-md rounded-sm bg-black/30 border border-light-outline">
+              <pre id="student-live-board-text" class="font-mono text-mono-md text-light-inverse-on-surface whitespace-pre-wrap break-words"></pre>
             </div>
           </div>
 
           <video id="live-media-preview" autoplay playsinline muted hidden class="w-full max-h-80 rounded-sm bg-black object-contain border border-light-outline"></video>
           <p id="live-media-error" hidden class="font-label text-label-sm text-light-secondary"></p>
 
-          <div class="flex flex-wrap items-center gap-gutter-sm">
-            <button id="toggle-mic-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic_off</span>
-              <span data-design-text-token="label-lg">Turn Mic On</span>
-            </button>
-            <button id="toggle-cam-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam_off</span>
-              <span data-design-text-token="label-lg">Turn Camera On</span>
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
             <button id="raise-hand-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-outline bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">front_hand</span>
               <span data-design-text-token="label-lg">Raise Hand</span>
             </button>
-            <button id="toggle-share-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">present_to_all</span>
-              <span data-design-text-token="label-lg">Share Screen</span>
-            </button>
+            <span class="font-label text-label-sm text-light-outline">Host controls are restricted to Owner Hub</span>
           </div>
         </section>
 
@@ -524,7 +509,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
               <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Live Lecture Chat</h2>
-              <button id="clear-live-chat-btn" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-error">Clear</button>
             </div>
             <div id="live-chat-list" class="flex flex-col gap-gutter-sm max-h-72 overflow-y-auto">
               <p id="live-chat-empty" class="font-body text-body-md text-light-on-surface-variant">No live chat messages yet. Ask a question below.</p>
@@ -882,6 +866,55 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </article>
         </div>
+
+        <!-- Owner Live Classroom Host Studio (Owner-Only) -->
+        <section id="owner-live-studio" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">OWNER-ONLY BROADCAST STUDIO</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Live Classroom Host Controls</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Start or end Live Class, broadcast Camera/Mic/Screen, and publish Live Board notes to students.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="owner-live-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+                <span id="owner-live-status-dot" class="w-1.5 h-1.5 rounded-full bg-light-outline" aria-hidden="true"></span>
+                <span id="owner-live-status-label">OFFLINE</span>
+              </span>
+              <span id="owner-live-timer" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">00:00:00</span>
+              <button id="toggle-live-session-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensors</span>
+                <span data-design-text-token="label-lg">Go Live Now</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="toggle-mic-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mic_off</span>
+              <span data-design-text-token="label-lg">Turn Mic On</span>
+            </button>
+            <button id="toggle-cam-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam_off</span>
+              <span data-design-text-token="label-lg">Turn Camera On</span>
+            </button>
+            <button id="toggle-share-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">present_to_all</span>
+              <span data-design-text-token="label-lg">Share Screen</span>
+            </button>
+            <button id="clear-live-chat-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-error font-label text-label-lg hover:bg-light-surface-container ml-auto">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_sweep</span>
+              <span>Clear Live Chat</span>
+            </button>
+          </div>
+
+          <video id="owner-live-media-preview" autoplay playsinline muted hidden class="w-full max-h-64 rounded-sm bg-black object-contain border border-light-outline-variant"></video>
+          <p id="owner-live-media-error" hidden class="font-label text-label-sm text-light-secondary"></p>
+
+          <div id="live-whiteboard-wrap" class="flex flex-col gap-gutter-xs">
+            <label for="live-whiteboard-input" class="font-label text-label-md text-light-on-surface">Live Board Notes (visible to students when Live)</label>
+            <textarea id="live-whiteboard-input" rows="4" placeholder="Write live lecture notes, formulas, or explanations here for students..." class="w-full rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none"></textarea>
+          </div>
+        </section>
 
         <!-- Owner Editable Paid Courses & Test Bundles Manager -->
         <section id="owner-courses-manager" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-lg">
@@ -2986,24 +3019,60 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return hrs + ':' + mins + ':' + secs;
       }
 
+      function syncLiveBoardToStudent() {
+        const wbInput = document.getElementById('live-whiteboard-input');
+        const stWrap = document.getElementById('student-live-board-wrap');
+        const stText = document.getElementById('student-live-board-text');
+        const notes = wbInput ? wbInput.value : '';
+        if (stText) stText.textContent = notes || 'Teacher is live now. Follow the lecture or ask doubts in Live Lecture Chat.';
+        if (stWrap) stWrap.hidden = !isLiveSession;
+      }
+
+      const wbInputEl = document.getElementById('live-whiteboard-input');
+      if (wbInputEl) {
+        wbInputEl.addEventListener('input', syncLiveBoardToStudent);
+      }
+
+      function setLiveVideoPreview(stream) {
+        const stVid = document.getElementById('live-media-preview');
+        const ownVid = document.getElementById('owner-live-media-preview');
+        [stVid, ownVid].forEach((el) => {
+          if (!el) return;
+          el.srcObject = stream || null;
+          el.hidden = !stream;
+        });
+      }
+
       function updateLiveStatusUI() {
         const pill = document.getElementById('live-status-pill');
         const dot = document.getElementById('live-status-dot');
         const lbl = document.getElementById('live-status-label');
+        const ownPill = document.getElementById('owner-live-status-pill');
+        const ownDot = document.getElementById('owner-live-status-dot');
+        const ownLbl = document.getElementById('owner-live-status-label');
         const joined = document.getElementById('live-joined-badge');
         const hostStatus = document.getElementById('live-host-status');
         const liveBtn = document.getElementById('toggle-live-session-btn');
         const timerEl = document.getElementById('live-share-status');
+        const ownTimerEl = document.getElementById('owner-live-timer');
         const boardEmpty = document.getElementById('live-board-empty');
 
+        const pillClass = isLiveSession
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
+        const dotClass = isLiveSession
+          ? 'w-1.5 h-1.5 rounded-full bg-light-on-secondary animate-pulse'
+          : 'w-1.5 h-1.5 rounded-full bg-light-outline';
+
         if (pill && dot && lbl) {
-          pill.className = isLiveSession
-            ? 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm'
-            : 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm';
-          dot.className = isLiveSession
-            ? 'w-1.5 h-1.5 rounded-full bg-light-on-secondary animate-pulse'
-            : 'w-1.5 h-1.5 rounded-full bg-light-outline';
+          pill.className = pillClass;
+          dot.className = dotClass;
           lbl.textContent = isLiveSession ? 'LIVE NOW' : 'OFFLINE';
+        }
+        if (ownPill && ownDot && ownLbl) {
+          ownPill.className = pillClass;
+          ownDot.className = dotClass;
+          ownLbl.textContent = isLiveSession ? 'LIVE NOW' : 'OFFLINE';
         }
         if (joined) joined.textContent = isLiveSession ? '1 Joined' : '0 Joined';
         if (hostStatus) {
@@ -3013,19 +3082,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (micOn) modes.push('Mic');
           hostStatus.textContent = isLiveSession
             ? ('Live Broadcast Active' + (modes.length ? ' • ' + modes.join(' + ') : ''))
-            : 'Classroom Offline • Click "Go Live Now", Camera, or Share Screen to start';
+            : 'Classroom Offline • Waiting for teacher to start the live session from Owner Hub';
         }
         if (liveBtn) {
           liveBtn.querySelector('.material-symbols-outlined').textContent = isLiveSession ? 'stop_circle' : 'sensors';
           liveBtn.querySelector('span:last-child').textContent = isLiveSession ? 'End Live Class' : 'Go Live Now';
         }
-        if (timerEl) timerEl.textContent = formatLiveDuration(liveSeconds);
-        const wbWrap = document.getElementById('live-whiteboard-wrap');
-        if (wbWrap) wbWrap.hidden = !isLiveSession;
+        const formattedDur = formatLiveDuration(liveSeconds);
+        if (timerEl) timerEl.textContent = formattedDur;
+        if (ownTimerEl) ownTimerEl.textContent = formattedDur;
+        syncLiveBoardToStudent();
         if (boardEmpty) {
+          boardEmpty.hidden = isLiveSession;
           boardEmpty.textContent = isLiveSession
-            ? 'Live class is active! Write on the Live Board below or stream camera/screen.'
-            : 'No live stream active yet. Start your camera, microphone, or screen share below to broadcast live.';
+            ? 'Live class is active!'
+            : 'No live class active right now. Only your teacher can start a live class from Owner Hub.';
         }
       }
 
@@ -3036,8 +3107,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (liveTimerId) clearInterval(liveTimerId);
         liveTimerId = setInterval(() => {
           liveSeconds += 1;
+          const formattedDur = formatLiveDuration(liveSeconds);
           const timerEl = document.getElementById('live-share-status');
-          if (timerEl) timerEl.textContent = formatLiveDuration(liveSeconds);
+          const ownTimerEl = document.getElementById('owner-live-timer');
+          if (timerEl) timerEl.textContent = formattedDur;
+          if (ownTimerEl) ownTimerEl.textContent = formattedDur;
         }, 1000);
         updateLiveStatusUI();
       }
@@ -3052,12 +3126,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         camOn = false;
         shareOn = false;
         micOn = false;
-        const videoEl = document.getElementById('live-media-preview');
         const boardEl = document.getElementById('live-board-notes');
-        if (videoEl) {
-          videoEl.srcObject = null;
-          videoEl.hidden = true;
-        }
+        setLiveVideoPreview(null);
         if (boardEl) boardEl.hidden = false;
         const micBtn = document.getElementById('toggle-mic-btn');
         if (micBtn) {
@@ -3088,14 +3158,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       function showLiveError(msg) {
-        const errEl = document.getElementById('live-media-error');
-        if (!errEl) return;
-        if (msg) {
-          errEl.textContent = msg;
-          errEl.hidden = false;
-        } else {
-          errEl.hidden = true;
-        }
+        ['live-media-error', 'owner-live-media-error'].forEach((id) => {
+          const errEl = document.getElementById(id);
+          if (!errEl) return;
+          if (msg) {
+            errEl.textContent = msg;
+            errEl.hidden = false;
+          } else {
+            errEl.hidden = true;
+          }
+        });
       }
 
       const toggleLiveBtn = document.getElementById('toggle-live-session-btn');
@@ -3136,7 +3208,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (toggleCamBtn) {
         toggleCamBtn.addEventListener('click', async (e) => {
           const btn = e.currentTarget;
-          const videoEl = document.getElementById('live-media-preview');
           const boardEl = document.getElementById('live-board-notes');
           showLiveError('');
           if (!camOn) {
@@ -3144,10 +3215,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
               try {
                 camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-                if (videoEl) {
-                  videoEl.srcObject = camStream;
-                  videoEl.hidden = false;
-                }
+                setLiveVideoPreview(camStream);
                 if (boardEl) boardEl.hidden = true;
                 gotStream = true;
               } catch (err) {
@@ -3155,7 +3223,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               }
             }
             if (!gotStream) {
-              if (videoEl) videoEl.hidden = true;
+              if (!shareOn) setLiveVideoPreview(null);
               if (boardEl) boardEl.hidden = false;
               showLiveError('Canvas preview mode: Live Board active (hardware camera activates when opened directly in browser).');
             }
@@ -3167,9 +3235,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               camStream = null;
             }
             camOn = false;
-            if (!shareOn && videoEl) {
-              videoEl.srcObject = null;
-              videoEl.hidden = true;
+            if (!shareOn) {
+              setLiveVideoPreview(null);
               if (boardEl) boardEl.hidden = false;
             }
           }
@@ -3186,7 +3253,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('toggle-share-btn').addEventListener('click', async (e) => {
         const btn = e.currentTarget;
-        const videoEl = document.getElementById('live-media-preview');
         const boardEl = document.getElementById('live-board-notes');
         showLiveError('');
         if (!shareOn) {
@@ -3194,10 +3260,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
             try {
               shareStream = await navigator.mediaDevices.getDisplayMedia({ video: true });
-              if (videoEl) {
-                videoEl.srcObject = shareStream;
-                videoEl.hidden = false;
-              }
+              setLiveVideoPreview(shareStream);
               if (boardEl) boardEl.hidden = true;
               gotShare = true;
               const vTrack = shareStream.getVideoTracks()[0];
@@ -3205,9 +3268,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 vTrack.onended = () => {
                   shareStream = null;
                   shareOn = false;
-                  if (!camOn && videoEl) {
-                    videoEl.srcObject = null;
-                    videoEl.hidden = true;
+                  if (!camOn) {
+                    setLiveVideoPreview(null);
                     if (boardEl) boardEl.hidden = false;
                   }
                   btn.querySelector('.material-symbols-outlined').textContent = 'present_to_all';
@@ -3220,7 +3282,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             }
           }
           if (!gotShare) {
-            if (videoEl) videoEl.hidden = true;
+            if (!camOn) setLiveVideoPreview(null);
             if (boardEl) boardEl.hidden = false;
             showLiveError('Canvas preview mode: Live Whiteboard Share active (screen capture works when opened directly in browser).');
           }
@@ -3232,9 +3294,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             shareStream = null;
           }
           shareOn = false;
-          if (!camOn && videoEl) {
-            videoEl.srcObject = null;
-            videoEl.hidden = true;
+          if (!camOn) {
+            setLiveVideoPreview(null);
             if (boardEl) boardEl.hidden = false;
           }
         }
