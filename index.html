@@ -4845,9 +4845,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
             if (!match) {
               if (errEl) {
-                errEl.textContent = supabaseError
-                  ? 'Unable to verify with the database right now. Please check your internet connection and try again.'
-                  : 'Student ID or registered phone number did not match. Please check and try again.';
+                const isPermErr = supabaseError && (
+                  supabaseError.code === '42501' ||
+                  /permission denied/i.test(String(supabaseError.message || ''))
+                );
+                errEl.textContent = isPermErr
+                  ? 'Database permission missing on Supabase (run the updated SQL Schema in Supabase SQL Editor).'
+                  : (supabaseError
+                    ? 'Unable to verify with the database right now. Please check your internet connection and try again.'
+                    : 'Student ID or registered phone number did not match. Please check and try again.');
                 errEl.hidden = false;
               }
               return;
@@ -4996,7 +5002,9 @@ drop policy if exists "Owner delete course_bundles" on public.course_bundles; cr
 drop policy if exists "Public read login_support" on public.login_support; create policy "Public read login_support" on public.login_support for select using (true);
 drop policy if exists "Public insert login_support" on public.login_support; create policy "Public insert login_support" on public.login_support for insert with check (true);
 drop policy if exists "Owner update login_support" on public.login_support; create policy "Owner update login_support" on public.login_support for update using (public.is_owner());
-drop policy if exists "Owner delete login_support" on public.login_support; create policy "Owner delete login_support" on public.login_support for delete using (public.is_owner());`;
+drop policy if exists "Owner delete login_support" on public.login_support; create policy "Owner delete login_support" on public.login_support for delete using (public.is_owner());
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;`;
             if (navigator.clipboard && navigator.clipboard.writeText) {
               navigator.clipboard.writeText(sqlText).catch(() => {});
             }
